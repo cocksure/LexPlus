@@ -1,0 +1,76 @@
+# ===== CORE =====
+Django==5.1.4
+django-environ==0.11.2
+python-decouple==3.8
+
+# ===== DATABASE =====
+psycopg2-binary==2.9.9
+dj-database-url==2.3.0
+
+# ===== CACHE & QUEUE =====
+redis==5.2.1
+django-redis==5.4.0
+celery==5.4.0
+django-celery-beat==2.7.0
+django-celery-results==2.5.1
+
+# ===== CHANNELS (WebSocket/SSE) =====
+channels==4.2.0
+channels-redis==4.2.0
+daphne==4.1.2
+
+# ===== AI PROVIDERS =====
+anthropic==0.42.0
+openai==1.57.4
+litellm==1.55.8
+tiktoken==0.8.0
+
+# ===== DOCUMENTS =====
+python-docx==1.1.2
+reportlab==4.2.5
+Pillow==11.0.0
+
+# ===== AUTH & SECURITY =====
+django-axes==7.0.1
+django-csp==3.8
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+django-allauth==65.3.0
+django-otp==1.5.4
+qrcode==8.0
+
+# ===== FORMS & UI =====
+django-widget-tweaks==1.5.0
+django-crispy-forms==2.3
+crispy-tailwind==1.0.3
+
+# ===== I18N & L10N =====
+django-modeltranslation==0.19.13
+Babel==2.16.0
+
+# ===== STORAGE =====
+django-storages==1.14.4
+boto3==1.35.85
+
+# ===== API DOCS =====
+drf-spectacular==0.28.0
+
+# ===== MONITORING =====
+sentry-sdk==2.19.2
+
+# ===== UTILS =====
+Pillow==11.0.0
+requests==2.32.3
+phonenumbers==8.13.52
+django-phonenumber-field==8.0.0
+python-slugify==8.0.4
+markdown==3.7
+bleach==6.2.0
+
+# ===== PAYMENT =====
+# Payme/Click через requests
+
+# ===== DEV TOOLS =====
+django-debug-toolbar==4.4.6
+django-extensions==3.2.3
+ipython==8.30.0

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}LexPlus — AI Юридический помощник Узбекистана{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-20 md:py-32">
+  <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto animate-fade-in">
+      <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 rounded-full px-4 py-2 text-sm font-medium mb-6">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        {% trans "AI-консультант по законодательству УЗ" %}
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+        {% trans "Юридическая помощь" %}<br>
+        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+          {% trans "в один клик" %}
+        </span>
+      </h1>
+      <p class="text-xl text-slate-600 mb-10 leading-relaxed">
+        {% trans "Получите профессиональную консультацию по законам Узбекистана. Трудовое, семейное, гражданское право — AI отвечает на русском и узбекском языках." %}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{% url 'register' %}" class="btn-primary text-lg px-8 py-4">
+          {% trans "Начать бесплатно" %}
+          <svg class="w-5 h-5 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <a href="{% url 'plans' %}" class="btn-secondary text-lg px-8 py-4">
+          {% trans "Смотреть тарифы" %}
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-slate-400">{% trans "3 бесплатных вопроса. Без карты." %}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-slate-900 mb-4">{% trans "Почему LexPlus?" %}</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">{% trans "Профессиональные юридические знания + искусственный интеллект = быстрые и точные ответы" %}</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for feature in features %}
+      <div class="card text-center hover:-translate-y-1 transition-transform">
+        <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ feature.icon }}"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">{{ feature.title }}</h3>
+        <p class="text-slate-600">{{ feature.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Law categories -->
+<section class="py-20 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-slate-900 mb-12 text-center">{% trans "Области права" %}</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      {% for area in law_areas %}
+      <div class="card text-center cursor-pointer hover:bg-indigo-50 hover:border-indigo-200 border border-transparent transition-all">
+        <div class="text-3xl mb-2">{{ area.emoji }}</div>
+        <p class="text-sm font-medium text-slate-700">{{ area.name }}</p>
+        <p class="text-xs text-slate-400">{{ area.name_uz }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Pricing preview -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-bold text-slate-900 mb-4">{% trans "Простые тарифы" %}</h2>
+    <p class="text-slate-600 mb-10">{% trans "Начните бесплатно, перейдите на премиум когда будете готовы" %}</p>
+    <div class="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+      {% for plan_name, plan_price, plan_q in plans_preview %}
+      <div class="card border-2 {% if forloop.counter == 3 %}border-indigo-500 relative{% else %}border-transparent{% endif %}">
+        {% if forloop.counter == 3 %}
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+          {% trans "Популярный" %}
+        </div>
+        {% endif %}
+        <div class="text-lg font-bold text-slate-800 mb-1">{{ plan_name }}</div>
+        <div class="text-2xl font-extrabold text-indigo-600 mb-1">{{ plan_price }}</div>
+        <div class="text-sm text-slate-500">{{ plan_q }} {% trans "вопросов/мес" %}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'plans' %}" class="mt-8 inline-block btn-primary">{% trans "Выбрать тариф" %}</a>
+  </div>
+</section>
+{% endblock %}

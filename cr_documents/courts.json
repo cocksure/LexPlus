@@ -1,0 +1,1560 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "text": " Toshkent shahar sudi"
+    },
+    {
+      "id": 329,
+      "text": "Nukus tumanlararo sudi"
+    },
+    {
+      "id": 216,
+      "text": "Qoraqalpog‘iston Respublikasi maʼmuriy sudi"
+    },
+    {
+      "id": 244,
+      "text": "Qoraqalpog‘iston Respublikasi umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 2,
+      "text": "Andijon viloyati sudi"
+    },
+    {
+      "id": 330,
+      "text": "Chimboy tumanlararo sudi"
+    },
+    {
+      "id": 217,
+      "text": "Toshkent shahar maʼmuriy sudi"
+    },
+    {
+      "id": 331,
+      "text": " Qo‘ng‘irot tumanlararo sudi"
+    },
+    {
+      "id": 218,
+      "text": "Andijon viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 3,
+      "text": "Buxoro viloyati sudi"
+    },
+    {
+      "id": 332,
+      "text": " Beruniy tumanlararo sudi"
+    },
+    {
+      "id": 219,
+      "text": "Buxoro viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 4,
+      "text": "Qoraqalpog‘iston Respublikasi sudi"
+    },
+    {
+      "id": 333,
+      "text": " Amudaryo tuman sudi"
+    },
+    {
+      "id": 220,
+      "text": "Jizzax viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 5,
+      "text": "Jizzax viloyati sudi"
+    },
+    {
+      "id": 334,
+      "text": " Uchtepa tumanlararo sudi"
+    },
+    {
+      "id": 221,
+      "text": "Navoiy viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 6,
+      "text": "Navoiy viloyati sudi"
+    },
+    {
+      "id": 66,
+      "text": "Jarqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 335,
+      "text": " Mirzo-Ulug‘bek tumanlararo sudi"
+    },
+    {
+      "id": 222,
+      "text": "Namangan viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 7,
+      "text": "Namangan viloyati sudi"
+    },
+    {
+      "id": 250,
+      "text": "Toshkent shahar umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 77,
+      "text": "Qibray tuman sudi"
+    },
+    {
+      "id": 336,
+      "text": " Shayxontohur tumanlararo sudi"
+    },
+    {
+      "id": 223,
+      "text": "Samarqand viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 8,
+      "text": "Samarqand viloyati sudi"
+    },
+    {
+      "id": 251,
+      "text": "Toshkent tumanlararo sudi"
+    },
+    {
+      "id": 337,
+      "text": " Yakkasaroy tumanlararo sudi"
+    },
+    {
+      "id": 252,
+      "text": "Andijon viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 9,
+      "text": "Sirdaryo viloyati sudi"
+    },
+    {
+      "id": 224,
+      "text": "Surxondaryo viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 338,
+      "text": " Mirobod tumanlararo sudi"
+    },
+    {
+      "id": 225,
+      "text": "Sirdaryo viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 10,
+      "text": "Surxondaryo viloyati sudi"
+    },
+    {
+      "id": 339,
+      "text": " Andijon tumanlararo sudi"
+    },
+    {
+      "id": 11,
+      "text": "Farg‘ona viloyati sudi"
+    },
+    {
+      "id": 226,
+      "text": "Toshkent viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 340,
+      "text": " Asaka tumanlararo sudi"
+    },
+    {
+      "id": 227,
+      "text": "Farg‘ona viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 12,
+      "text": "Xorazm viloyati sudi"
+    },
+    {
+      "id": 341,
+      "text": " Bo‘z tumanlararo sudi"
+    },
+    {
+      "id": 13,
+      "text": "Qashqadaryo viloyati sudi"
+    },
+    {
+      "id": 228,
+      "text": "Xorazm viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 342,
+      "text": " Izboskan tumanlararo sudi"
+    },
+    {
+      "id": 229,
+      "text": "Qashqadaryo viloyati maʼmuriy sudi"
+    },
+    {
+      "id": 14,
+      "text": "Toshkent viloyati sudi"
+    },
+    {
+      "id": 343,
+      "text": " Xo‘jaobod tumanlararo sudi"
+    },
+    {
+      "id": 230,
+      "text": "Nukus tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 15,
+      "text": "Oliy sud"
+    },
+    {
+      "id": 344,
+      "text": " Qo‘rg‘ontepa tumanlararo sudi"
+    },
+    {
+      "id": 16,
+      "text": "Nukus shahar sudi"
+    },
+    {
+      "id": 231,
+      "text": "Toshkent tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 345,
+      "text": " Buxoro tumanlararo sudi"
+    },
+    {
+      "id": 232,
+      "text": "Andijon tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 259,
+      "text": "Buxoro viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 17,
+      "text": "Nukus tuman sudi"
+    },
+    {
+      "id": 346,
+      "text": " G‘ijduvon tumanlararo sudi"
+    },
+    {
+      "id": 233,
+      "text": "Buxoro tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 18,
+      "text": "Qo‘ng‘irot tuman sudi"
+    },
+    {
+      "id": 347,
+      "text": " Kogon tumanlararo sudi"
+    },
+    {
+      "id": 19,
+      "text": "Chimboy tuman sudi"
+    },
+    {
+      "id": 234,
+      "text": "Jizzax tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 348,
+      "text": " Qorako‘l tumanlararo sudi"
+    },
+    {
+      "id": 262,
+      "text": "Kogon tumanlararo sudi"
+    },
+    {
+      "id": 235,
+      "text": "Navoiy tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 349,
+      "text": " Romiton tumanlararo sudi"
+    },
+    {
+      "id": 21,
+      "text": "Andijon shahar sudi"
+    },
+    {
+      "id": 236,
+      "text": "Namangan tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 263,
+      "text": "Qorako‘l tumanlararo sudi"
+    },
+    {
+      "id": 350,
+      "text": " Peshku tumanlararo sudi"
+    },
+    {
+      "id": 22,
+      "text": "Andijon tuman sudi"
+    },
+    {
+      "id": 264,
+      "text": "Romiton tumanlararo sudi"
+    },
+    {
+      "id": 237,
+      "text": "Samarqand tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 351,
+      "text": " Jizzax tumanlararo sudi"
+    },
+    {
+      "id": 23,
+      "text": "Asaka tuman sudi"
+    },
+    {
+      "id": 265,
+      "text": "Jizzax viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 238,
+      "text": "Termiz tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 352,
+      "text": " Do‘stlik tumanlararo sudi"
+    },
+    {
+      "id": 24,
+      "text": "Baliqchi tuman sudi"
+    },
+    {
+      "id": 239,
+      "text": "Guliston tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 266,
+      "text": "Jizzax tumanlararo sudi"
+    },
+    {
+      "id": 353,
+      "text": " Zarbdor tumanlararo sudi"
+    },
+    {
+      "id": 25,
+      "text": "Buloqboshi tuman sudi"
+    },
+    {
+      "id": 267,
+      "text": "Do‘stlik tumanlararo sudi"
+    },
+    {
+      "id": 240,
+      "text": "Nurafshon tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 354,
+      "text": " G‘allaorol tumanlararo sudi"
+    },
+    {
+      "id": 26,
+      "text": "Bo‘z tuman sudi"
+    },
+    {
+      "id": 241,
+      "text": "Farg‘ona tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 268,
+      "text": "Zomin tumanlararo sudi"
+    },
+    {
+      "id": 355,
+      "text": " Forish tuman sudi"
+    },
+    {
+      "id": 27,
+      "text": "Buxoro shahar sudi"
+    },
+    {
+      "id": 269,
+      "text": "G‘allaorol tumanlararo sudi"
+    },
+    {
+      "id": 242,
+      "text": "Urganch tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 356,
+      "text": " Paxtakor tuman sudi"
+    },
+    {
+      "id": 28,
+      "text": "Buxoro tuman sudi"
+    },
+    {
+      "id": 270,
+      "text": "Forish tumani sudi"
+    },
+    {
+      "id": 243,
+      "text": "Qarshi tumanlararo maʼmuriy sudi"
+    },
+    {
+      "id": 357,
+      "text": " Karmana tumanlararo sudi"
+    },
+    {
+      "id": 29,
+      "text": "Kogon shahar sudi"
+    },
+    {
+      "id": 271,
+      "text": "Navoiy viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 358,
+      "text": " Zarafshon tumanlararo sudi"
+    },
+    {
+      "id": 30,
+      "text": "Kogon tuman sudi"
+    },
+    {
+      "id": 359,
+      "text": " Navbahor tumanlararo sudi"
+    },
+    {
+      "id": 272,
+      "text": "Karmana tumanlararo sudi"
+    },
+    {
+      "id": 31,
+      "text": "Vobkent tuman sudi"
+    },
+    {
+      "id": 360,
+      "text": " Uchquduq tuman sudi"
+    },
+    {
+      "id": 32,
+      "text": "G‘ijduvon tuman sudi"
+    },
+    {
+      "id": 273,
+      "text": "Zarafshon tumanlararo sudi"
+    },
+    {
+      "id": 361,
+      "text": " Xatirchi tuman sudi"
+    },
+    {
+      "id": 33,
+      "text": "Jizzax shahar sudi"
+    },
+    {
+      "id": 274,
+      "text": "Navbahor tumanlararo sudi"
+    },
+    {
+      "id": 362,
+      "text": "Chust tumanlararo sudi"
+    },
+    {
+      "id": 34,
+      "text": "Sh.Rashidov tuman sudi"
+    },
+    {
+      "id": 275,
+      "text": "Uchquduq tumani sudi"
+    },
+    {
+      "id": 363,
+      "text": " Namangan tumanlararo sudi"
+    },
+    {
+      "id": 35,
+      "text": "Arnasoy tuman sudi"
+    },
+    {
+      "id": 276,
+      "text": "Namangan viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 364,
+      "text": " Yangiqo‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 36,
+      "text": "Baxmal tuman sudi"
+    },
+    {
+      "id": 277,
+      "text": "Chust tumanlararo sudi"
+    },
+    {
+      "id": 278,
+      "text": "Namangan tumanlararo sudi"
+    },
+    {
+      "id": 365,
+      "text": " Uchqo‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 37,
+      "text": "G‘allaorol tuman sudi"
+    },
+    {
+      "id": 280,
+      "text": "Yangiqo‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 366,
+      "text": " Samarqand shahar sudi"
+    },
+    {
+      "id": 38,
+      "text": "Qarshi shahar sudi"
+    },
+    {
+      "id": 281,
+      "text": "Uchqo‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 367,
+      "text": " Kattako‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 39,
+      "text": "Qarshi tuman sudi"
+    },
+    {
+      "id": 282,
+      "text": "Samarqand viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 368,
+      "text": " Ishtixon tumanlararo sudi"
+    },
+    {
+      "id": 283,
+      "text": "Samarqand shahar sudi"
+    },
+    {
+      "id": 40,
+      "text": "Shahrisabz tuman sudi"
+    },
+    {
+      "id": 369,
+      "text": " Tayloq tumanlararo sudi"
+    },
+    {
+      "id": 284,
+      "text": "Kattako‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 41,
+      "text": "Yakkabog‘ tuman sudi"
+    },
+    {
+      "id": 370,
+      "text": " Jomboy tumanlararo sudi"
+    },
+    {
+      "id": 42,
+      "text": "G‘uzor tuman sudi"
+    },
+    {
+      "id": 285,
+      "text": "Ishtixon tumanlararo sudi"
+    },
+    {
+      "id": 371,
+      "text": " Pastdarg‘om tuman sudi"
+    },
+    {
+      "id": 43,
+      "text": "Dehqonobod tuman sudi"
+    },
+    {
+      "id": 286,
+      "text": "Tayloq tumanlararo sudi"
+    },
+    {
+      "id": 372,
+      "text": " Payariq tumanlararo sudi"
+    },
+    {
+      "id": 287,
+      "text": "Jomboy tumanlararo sudi"
+    },
+    {
+      "id": 44,
+      "text": "Kasbi tuman sudi"
+    },
+    {
+      "id": 373,
+      "text": " Nurobod tuman sudi"
+    },
+    {
+      "id": 45,
+      "text": "Navoiy shahar sudi"
+    },
+    {
+      "id": 288,
+      "text": "Pastdarg‘om tumanlararo sudi"
+    },
+    {
+      "id": 374,
+      "text": " Urgut tuman sudi"
+    },
+    {
+      "id": 289,
+      "text": "Payariq tumani sudi"
+    },
+    {
+      "id": 46,
+      "text": "Zarafshon shahar sudi"
+    },
+    {
+      "id": 375,
+      "text": " Termiz tumanlararo sudi"
+    },
+    {
+      "id": 47,
+      "text": "Karmana tuman sudi"
+    },
+    {
+      "id": 290,
+      "text": "Nurobod tumani sudi"
+    },
+    {
+      "id": 376,
+      "text": " Denov tumanlararo sudi"
+    },
+    {
+      "id": 48,
+      "text": "Konimex tuman sudi"
+    },
+    {
+      "id": 377,
+      "text": " Qumqo‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 49,
+      "text": "Namangan shahar sudi"
+    },
+    {
+      "id": 291,
+      "text": "Surxondaryo viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 378,
+      "text": " Sherobod tumanlararo sudi"
+    },
+    {
+      "id": 50,
+      "text": "Namangan tuman sudi"
+    },
+    {
+      "id": 292,
+      "text": "Termiz tumanlararo sudi"
+    },
+    {
+      "id": 379,
+      "text": " Sariosiyo tumanlararo sudi"
+    },
+    {
+      "id": 293,
+      "text": "Denov tumanlararo sudi"
+    },
+    {
+      "id": 51,
+      "text": "Kosonsoy tuman sudi"
+    },
+    {
+      "id": 380,
+      "text": " Boysun tuman sudi"
+    },
+    {
+      "id": 52,
+      "text": "Mingbuloq tuman sudi"
+    },
+    {
+      "id": 294,
+      "text": "Qumqo‘rg‘on tumanlararo sudi"
+    },
+    {
+      "id": 381,
+      "text": " Guliston tumanlararo sudi"
+    },
+    {
+      "id": 53,
+      "text": "Samarqand shahar sudi"
+    },
+    {
+      "id": 295,
+      "text": "Sherobod tumanlararo sudi"
+    },
+    {
+      "id": 382,
+      "text": " Sirdaryo tumanlararo sudi"
+    },
+    {
+      "id": 54,
+      "text": "Samarqand tuman sudi"
+    },
+    {
+      "id": 296,
+      "text": "Sariosiyo tumanlararo sudi"
+    },
+    {
+      "id": 383,
+      "text": " Oqoltin tumanlararo sudi"
+    },
+    {
+      "id": 297,
+      "text": "Boysun tuman sudi"
+    },
+    {
+      "id": 55,
+      "text": "Kattaqo‘rg‘on shahar sudi"
+    },
+    {
+      "id": 384,
+      "text": " Boyovut tumanlararo sudi"
+    },
+    {
+      "id": 56,
+      "text": "Kattaqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 298,
+      "text": "Sirdaryo viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 385,
+      "text": " Chirchiq tumanlararo sudi"
+    },
+    {
+      "id": 57,
+      "text": "Bulung‘ur tuman sudi"
+    },
+    {
+      "id": 299,
+      "text": "Guliston tumanlararo sudi"
+    },
+    {
+      "id": 386,
+      "text": " Zangiota tumanlararo sudi"
+    },
+    {
+      "id": 58,
+      "text": "Jomboy tuman sudi"
+    },
+    {
+      "id": 300,
+      "text": "Sirdaryo tumanlararo sudi"
+    },
+    {
+      "id": 387,
+      "text": " O‘rtachirchiq tumanlararo sudi"
+    },
+    {
+      "id": 59,
+      "text": "Ishtixon tuman sudi"
+    },
+    {
+      "id": 301,
+      "text": "Oqoltin tumanlararo sudi"
+    },
+    {
+      "id": 388,
+      "text": " Ohangaron tumanlararo sudi"
+    },
+    {
+      "id": 302,
+      "text": "Boyovut tumanlararo sudi"
+    },
+    {
+      "id": 60,
+      "text": "Qo‘shrabod tuman sudi"
+    },
+    {
+      "id": 389,
+      "text": " Yuqorichirchiq tumanlararo sudi"
+    },
+    {
+      "id": 61,
+      "text": "Termiz shahar sudi"
+    },
+    {
+      "id": 303,
+      "text": "Toshkent viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 390,
+      "text": " Quyichirchiq tumanlararo sudi"
+    },
+    {
+      "id": 304,
+      "text": "Chirchiq tumanlararo sudi"
+    },
+    {
+      "id": 62,
+      "text": "Termiz tuman sudi"
+    },
+    {
+      "id": 391,
+      "text": " Yangiyo‘l tuman sudi"
+    },
+    {
+      "id": 63,
+      "text": "Angor tuman sudi"
+    },
+    {
+      "id": 305,
+      "text": "Zangiota tumanlararo sudi"
+    },
+    {
+      "id": 392,
+      "text": " Farg‘ona tumanlararo sudi"
+    },
+    {
+      "id": 64,
+      "text": "Boysun tuman sudi"
+    },
+    {
+      "id": 306,
+      "text": "O‘rtachirchiq tumanlararo sudi"
+    },
+    {
+      "id": 393,
+      "text": " Qo‘qon tumanlararo sudi"
+    },
+    {
+      "id": 65,
+      "text": "Denov tuman sudi"
+    },
+    {
+      "id": 307,
+      "text": "Ohangaron tumanlararo sudi"
+    },
+    {
+      "id": 394,
+      "text": " Marg‘ilon tumanlararo sudi"
+    },
+    {
+      "id": 308,
+      "text": "Bekobod tumanlararo sudi"
+    },
+    {
+      "id": 395,
+      "text": " Rishton tumanlararo sudi"
+    },
+    {
+      "id": 67,
+      "text": "Guliston shahar sudi"
+    },
+    {
+      "id": 309,
+      "text": "Yuqorichirchiq tumanlararo sudi"
+    },
+    {
+      "id": 396,
+      "text": " O‘zbekiston tumanlararo sudi"
+    },
+    {
+      "id": 68,
+      "text": "Guliston tuman sudi"
+    },
+    {
+      "id": 310,
+      "text": "Quyichirchiq tumanlararo sudi"
+    },
+    {
+      "id": 397,
+      "text": " So‘x tuman sudi"
+    },
+    {
+      "id": 69,
+      "text": "Boyovut tuman sudi"
+    },
+    {
+      "id": 311,
+      "text": "Farg‘ona viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 398,
+      "text": " Urganch tumanlararo sudi"
+    },
+    {
+      "id": 312,
+      "text": "Farg‘ona tumanlararo sudi"
+    },
+    {
+      "id": 70,
+      "text": "Mirzaobod tuman sudi"
+    },
+    {
+      "id": 71,
+      "text": " Zangiota tuman sudi"
+    },
+    {
+      "id": 313,
+      "text": "Qo‘qon tumanlararo sudi"
+    },
+    {
+      "id": 399,
+      "text": "Shovot tumanlararo sudi"
+    },
+    {
+      "id": 72,
+      "text": "Bekobod shahar sudi"
+    },
+    {
+      "id": 400,
+      "text": "Bog‘ot tumanlararo sudi"
+    },
+    {
+      "id": 401,
+      "text": " Qarshi tumanlararo sudi"
+    },
+    {
+      "id": 73,
+      "text": "Bekobod tuman sudi"
+    },
+    {
+      "id": 315,
+      "text": "Rishton tumanlararo sudi"
+    },
+    {
+      "id": 74,
+      "text": " Angren shahar sudi"
+    },
+    {
+      "id": 402,
+      "text": " Koson tumanlararo sudi"
+    },
+    {
+      "id": 316,
+      "text": "O‘zbekiston tumanlararo sudi"
+    },
+    {
+      "id": 403,
+      "text": " Yakkabog‘ tumanlararo sudi"
+    },
+    {
+      "id": 75,
+      "text": "Bo‘ka tuman sudi"
+    },
+    {
+      "id": 317,
+      "text": "Xorazm viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 76,
+      "text": "Bo‘stonliq tuman sudi"
+    },
+    {
+      "id": 318,
+      "text": "Farg‘ona tumanlararo sudi"
+    },
+    {
+      "id": 404,
+      "text": "G‘uzor tumanlararo sudi"
+    },
+    {
+      "id": 405,
+      "text": " Shahrisabz tumanlararo sudi"
+    },
+    {
+      "id": 319,
+      "text": "Qo‘qon tumanlararo sudi"
+    },
+    {
+      "id": 406,
+      "text": "Kasbi tumanlararo sudi"
+    },
+    {
+      "id": 320,
+      "text": "Marg‘ilon tumanlararo sudi"
+    },
+    {
+      "id": 78,
+      "text": "Mirzo Ulug‘bek tuman sudi"
+    },
+    {
+      "id": 407,
+      "text": " Chiroqchi tuman sudi"
+    },
+    {
+      "id": 79,
+      "text": "Farg‘ona shahar sudi"
+    },
+    {
+      "id": 321,
+      "text": "Qashqadaryo viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati"
+    },
+    {
+      "id": 80,
+      "text": "Farg‘ona tuman sudi"
+    },
+    {
+      "id": 322,
+      "text": "Qarshi tumanlararo sudi"
+    },
+    {
+      "id": 81,
+      "text": "Qo‘qon shahar sudi"
+    },
+    {
+      "id": 323,
+      "text": "Koson tumanlararo sudi"
+    },
+    {
+      "id": 82,
+      "text": "O‘zbekiston tuman sudi"
+    },
+    {
+      "id": 83,
+      "text": "Quvasoy shahar sudi"
+    },
+    {
+      "id": 324,
+      "text": "Yakkabog‘ tumanlararo sudi"
+    },
+    {
+      "id": 325,
+      "text": "G‘uzor tumanlararo sudi"
+    },
+    {
+      "id": 84,
+      "text": "Urganch shahar sudi"
+    },
+    {
+      "id": 326,
+      "text": "Shahrisabz tumanlararo sudi"
+    },
+    {
+      "id": 85,
+      "text": "Urganch tuman sudi"
+    },
+    {
+      "id": 327,
+      "text": "Kasbi tumani sudi"
+    },
+    {
+      "id": 86,
+      "text": "Xiva tuman sudi"
+    },
+    {
+      "id": 328,
+      "text": "Chiroqchi tumanlararo sudi"
+    },
+    {
+      "id": 87,
+      "text": "Mirobod tuman sudi"
+    },
+    {
+      "id": 88,
+      "text": "Shayxantoxur tuman sudi"
+    },
+    {
+      "id": 89,
+      "text": "Yunusobod tuman sudi"
+    },
+    {
+      "id": 90,
+      "text": "Yakkasaroy tuman sudi"
+    },
+    {
+      "id": 91,
+      "text": "Chilonzor tuman sudi"
+    },
+    {
+      "id": 92,
+      "text": "Uchtepa tuman sudi"
+    },
+    {
+      "id": 93,
+      "text": "Olmazor tuman sudi"
+    },
+    {
+      "id": 94,
+      "text": "Yashnobod tuman sudi"
+    },
+    {
+      "id": 95,
+      "text": "Bektemir tuman sudi"
+    },
+    {
+      "id": 96,
+      "text": "Sergeli tuman sudi"
+    },
+    {
+      "id": 97,
+      "text": "Quyi Chirchiq tuman sudi"
+    },
+    {
+      "id": 98,
+      "text": "Oqqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 99,
+      "text": "Olmaliq shahar asudi"
+    },
+    {
+      "id": 100,
+      "text": "Ohangaron tuman sudi"
+    },
+    {
+      "id": 101,
+      "text": "Parkent tuman sudi"
+    },
+    {
+      "id": 102,
+      "text": "Piskent tuman sudi"
+    },
+    {
+      "id": 103,
+      "text": "O‘rta Chirchiq tuman sudi"
+    },
+    {
+      "id": 104,
+      "text": "Chinoz tuman sudi"
+    },
+    {
+      "id": 105,
+      "text": "Chirchiq shahar sudi"
+    },
+    {
+      "id": 106,
+      "text": "Yuqori Chirchiq tuman sudi"
+    },
+    {
+      "id": 107,
+      "text": "Yangiyo‘l tuman sudi"
+    },
+    {
+      "id": 108,
+      "text": "Oqoltin tuman sudi"
+    },
+    {
+      "id": 109,
+      "text": "Sayxunobod tuman sudi"
+    },
+    {
+      "id": 110,
+      "text": "Sardoba tuman sudi"
+    },
+    {
+      "id": 111,
+      "text": "Sirdaryo tuman sudi"
+    },
+    {
+      "id": 112,
+      "text": "Xovos tuman sudi"
+    },
+    {
+      "id": 113,
+      "text": "Shirin shahar sudi"
+    },
+    {
+      "id": 114,
+      "text": "Yangiyer shahar sudi"
+    },
+    {
+      "id": 115,
+      "text": "Do‘stlik tuman sudi"
+    },
+    {
+      "id": 116,
+      "text": "Zomin tuman sudi"
+    },
+    {
+      "id": 117,
+      "text": "Zarbdor tuman sudi"
+    },
+    {
+      "id": 118,
+      "text": "Zafarobod tuman sudi"
+    },
+    {
+      "id": 119,
+      "text": "Mirzacho‘l tuman sudi"
+    },
+    {
+      "id": 122,
+      "text": "Yangiobod tuman sudi"
+    },
+    {
+      "id": 123,
+      "text": "Narpay tuman sudi"
+    },
+    {
+      "id": 124,
+      "text": "Nurobod tuman sudi"
+    },
+    {
+      "id": 125,
+      "text": "Oqdaryo tuman sudi"
+    },
+    {
+      "id": 126,
+      "text": "Payariq tuman sudi"
+    },
+    {
+      "id": 127,
+      "text": "Pastdarg‘om tuman sudi"
+    },
+    {
+      "id": 128,
+      "text": "Paxtachi tuman sudi"
+    },
+    {
+      "id": 129,
+      "text": "Toyloq tuman sudi"
+    },
+    {
+      "id": 130,
+      "text": "Urgut tuman sudi"
+    },
+    {
+      "id": 131,
+      "text": "Beshariq tuman sudi"
+    },
+    {
+      "id": 132,
+      "text": "Bog‘dod tuman sudi"
+    },
+    {
+      "id": 133,
+      "text": "Buvayda tuman sudi"
+    },
+    {
+      "id": 134,
+      "text": "Dang‘ara tuman sudi"
+    },
+    {
+      "id": 135,
+      "text": "Yozyovon tuman sudi"
+    },
+    {
+      "id": 136,
+      "text": "Quva tuman sudi"
+    },
+    {
+      "id": 137,
+      "text": "Qo‘shtepa tuman sudi"
+    },
+    {
+      "id": 138,
+      "text": "Marg‘ilon shahar sudi"
+    },
+    {
+      "id": 139,
+      "text": "Oltiariq tuman sudi"
+    },
+    {
+      "id": 140,
+      "text": "Rishton tuman sudi"
+    },
+    {
+      "id": 141,
+      "text": "So‘x tuman sudi"
+    },
+    {
+      "id": 142,
+      "text": "Toshloq tuman sudi"
+    },
+    {
+      "id": 143,
+      "text": "Uchko‘prik tuman sudi"
+    },
+    {
+      "id": 144,
+      "text": "Furqat tuman sudi"
+    },
+    {
+      "id": 145,
+      "text": "Norin tuman sudi"
+    },
+    {
+      "id": 146,
+      "text": "Pop tuman sudi"
+    },
+    {
+      "id": 147,
+      "text": "To‘raqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 148,
+      "text": "Uychi tuman sudi"
+    },
+    {
+      "id": 149,
+      "text": "Uchqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 150,
+      "text": "Chortoq tuman sudi"
+    },
+    {
+      "id": 151,
+      "text": "Chust tuman sudi"
+    },
+    {
+      "id": 152,
+      "text": "Yangiqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 153,
+      "text": "Jalaquduq tuman sudi"
+    },
+    {
+      "id": 154,
+      "text": "Izboskan tuman sudi"
+    },
+    {
+      "id": 155,
+      "text": "Qo‘rg‘ontepa tuman sudi"
+    },
+    {
+      "id": 156,
+      "text": "Marhamat tuman sudi"
+    },
+    {
+      "id": 157,
+      "text": "Oltinko‘l tuman sudi"
+    },
+    {
+      "id": 158,
+      "text": "Paxtaobod tuman sudi"
+    },
+    {
+      "id": 159,
+      "text": "Ulug‘nor tuman sudi"
+    },
+    {
+      "id": 160,
+      "text": "Xonobod shahar sudi"
+    },
+    {
+      "id": 161,
+      "text": "Xo‘jaobod tuman sudi"
+    },
+    {
+      "id": 162,
+      "text": "Shahrixon tuman sudi"
+    },
+    {
+      "id": 163,
+      "text": "Kitob tuman sudi"
+    },
+    {
+      "id": 164,
+      "text": "Koson tuman sudi"
+    },
+    {
+      "id": 165,
+      "text": "Qamashi tuman sudi"
+    },
+    {
+      "id": 166,
+      "text": "Mirishkor tuman sudi"
+    },
+    {
+      "id": 167,
+      "text": "Muborak tuman sudi"
+    },
+    {
+      "id": 168,
+      "text": "Nishon tuman sudi"
+    },
+    {
+      "id": 169,
+      "text": "Chiroqchi tuman sudi"
+    },
+    {
+      "id": 170,
+      "text": "Qiziriq tuman sudi"
+    },
+    {
+      "id": 171,
+      "text": "Qumqo‘rg‘on tuman sudi"
+    },
+    {
+      "id": 172,
+      "text": "Muzrabot tuman sudi"
+    },
+    {
+      "id": 173,
+      "text": "Oltinsoy tuman sudi"
+    },
+    {
+      "id": 174,
+      "text": "Sariosiyo tuman sudi"
+    },
+    {
+      "id": 175,
+      "text": "Uzun tuman sudi"
+    },
+    {
+      "id": 176,
+      "text": "Sherobod tuman sudi"
+    },
+    {
+      "id": 177,
+      "text": "Sho‘rchi tuman sudi"
+    },
+    {
+      "id": 178,
+      "text": "Jondor tuman sudi"
+    },
+    {
+      "id": 179,
+      "text": "Qorako‘l tuman sudi"
+    },
+    {
+      "id": 180,
+      "text": "Qorovulbozor tuman sudi"
+    },
+    {
+      "id": 181,
+      "text": "Olot tuman sudi"
+    },
+    {
+      "id": 182,
+      "text": "Peshku tuman sudi"
+    },
+    {
+      "id": 183,
+      "text": "Romitan tuman sudi"
+    },
+    {
+      "id": 184,
+      "text": "Shofirkon tuman sudi"
+    },
+    {
+      "id": 185,
+      "text": "Qiziltepa tuman sudi"
+    },
+    {
+      "id": 186,
+      "text": "Navbahor tuman sudi"
+    },
+    {
+      "id": 187,
+      "text": "Nurota tuman sudi"
+    },
+    {
+      "id": 188,
+      "text": "Tomdi tuman sudi"
+    },
+    {
+      "id": 189,
+      "text": "Uchquduq tuman sudi"
+    },
+    {
+      "id": 190,
+      "text": "Xatirchi tuman sudi"
+    },
+    {
+      "id": 191,
+      "text": "Shovot tuman sudi"
+    },
+    {
+      "id": 192,
+      "text": "Bog‘ot tuman sudi"
+    },
+    {
+      "id": 193,
+      "text": "Gurlan tuman sudi"
+    },
+    {
+      "id": 194,
+      "text": "Qo‘shko‘pir tuman sudi"
+    },
+    {
+      "id": 195,
+      "text": "Xazorasp tuman sudi"
+    },
+    {
+      "id": 196,
+      "text": "Xonqa tuman sudi"
+    },
+    {
+      "id": 197,
+      "text": "Yangiariq tuman sudi"
+    },
+    {
+      "id": 198,
+      "text": "Yangibozor tuman sudi"
+    },
+    {
+      "id": 199,
+      "text": "Beruniy tuman sudi"
+    },
+    {
+      "id": 200,
+      "text": "Kegeyli tuman sudi"
+    },
+    {
+      "id": 201,
+      "text": "Qonliko‘l tuman sudi"
+    },
+    {
+      "id": 202,
+      "text": "Qorao‘zak tuman sudi"
+    },
+    {
+      "id": 203,
+      "text": "Mo‘ynoq tuman sudi"
+    },
+    {
+      "id": 204,
+      "text": "Taxiatosh shahar sudi"
+    },
+    {
+      "id": 205,
+      "text": "Taxtako‘pir tuman sudi"
+    },
+    {
+      "id": 206,
+      "text": "To‘rtko‘l tuman sudi"
+    },
+    {
+      "id": 207,
+      "text": "Xo‘jayli tuman sudi"
+    },
+    {
+      "id": 208,
+      "text": "Shumanay tuman sudi"
+    },
+    {
+      "id": 209,
+      "text": "Ellikqalʼa tuman sudi"
+    },
+    {
+      "id": 210,
+      "text": "Shaxrisabz shahar sudi"
+    },
+    {
+      "id": 211,
+      "text": "Yangiyo‘l shahar sudi"
+    },
+    {
+      "id": 212,
+      "text": "Ohangaron shahar sudi"
+    },
+    {
+      "id": 213,
+      "text": "Nurafshon shahar sudi"
+    },
+    {
+      "id": 214,
+      "text": "Toshkent tuman sudi"
+    },
+    {
+      "id": 215,
+      "text": "Xiva shahar sudi"
+    }
+  ]
+}

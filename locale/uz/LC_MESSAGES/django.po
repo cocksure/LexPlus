@@ -1,0 +1,391 @@
+# Uzbek translations for LexPlus
+# Copyright (C) 2024 LexPlus
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uz\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# Навигация
+msgid "Главная"
+msgstr "Bosh sahifa"
+
+msgid "Консультация"
+msgstr "Maslahat"
+
+msgid "Документы"
+msgstr "Hujjatlar"
+
+msgid "Тарифы"
+msgstr "Tariflar"
+
+msgid "Профиль"
+msgstr "Profil"
+
+msgid "Тариф"
+msgstr "Tarif"
+
+msgid "Выйти"
+msgstr "Chiqish"
+
+msgid "Войти"
+msgstr "Kirish"
+
+msgid "Регистрация"
+msgstr "Ro'yxatdan o'tish"
+
+# Аутентификация
+msgid "Добро пожаловать"
+msgstr "Xush kelibsiz"
+
+msgid "Войдите в свой аккаунт LexPlus"
+msgstr "LexPlus hisobingizga kiring"
+
+msgid "Создать аккаунт"
+msgstr "Hisob yaratish"
+
+msgid "3 бесплатных вопроса после регистрации"
+msgstr "Ro'yxatdan o'tgandan keyin 3 ta bepul savol"
+
+msgid "Нет аккаунта?"
+msgstr "Hisobingiz yo'qmi?"
+
+msgid "Зарегистрироваться"
+msgstr "Ro'yxatdan o'tish"
+
+msgid "Уже есть аккаунт?"
+msgstr "Hisobingiz bormi?"
+
+msgid "Забыли пароль?"
+msgstr "Parolni unutdingizmi?"
+
+msgid "Запомнить"
+msgstr "Eslab qolish"
+
+msgid "Запомнить меня"
+msgstr "Meni eslab qol"
+
+msgid "Пароль"
+msgstr "Parol"
+
+msgid "Повторите пароль"
+msgstr "Parolni takrorlang"
+
+msgid "Минимум 8 символов"
+msgstr "Kamida 8 ta belgi"
+
+msgid "Пароли не совпадают"
+msgstr "Parollar mos kelmaydi"
+
+# Дашборд
+msgid "Личный кабинет"
+msgstr "Shaxsiy kabinet"
+
+msgid "вопросов осталось"
+msgstr "savol qoldi"
+
+msgid "консультаций"
+msgstr "maslahatlar"
+
+msgid "документов"
+msgstr "hujjatlar"
+
+msgid "тариф"
+msgstr "tarif"
+
+msgid "Быстрые действия"
+msgstr "Tezkor amallar"
+
+msgid "Новая консультация"
+msgstr "Yangi maslahat"
+
+msgid "Создать документ"
+msgstr "Hujjat yaratish"
+
+msgid "История"
+msgstr "Tarix"
+
+msgid "Обновить тариф"
+msgstr "Tarifni yangilash"
+
+msgid "Последние консультации"
+msgstr "So'nggi maslahatlar"
+
+msgid "Все"
+msgstr "Barchasi"
+
+msgid "сообщений"
+msgstr "xabar"
+
+msgid "назад"
+msgstr "oldin"
+
+msgid "Новый вопрос"
+msgstr "Yangi savol"
+
+msgid "Онлайн"
+msgstr "Onlayn"
+
+msgid "осталось"
+msgstr "qoldi"
+
+msgid "Задайте вопрос юристу"
+msgstr "Yuristga savol bering"
+
+msgid "Задайте ваш юридический вопрос..."
+msgstr "Yuridik savolingizni yozing..."
+
+msgid "Enter для отправки. Ответы носят информационный характер."
+msgstr "Yuborish uchun Enter bosing. Javoblar ma'lumot xarakterida."
+
+msgid "Лимит вопросов исчерпан. Пожалуйста, обновите тариф."
+msgstr "Savollar limiti tugadi. Iltimos, tarifni yangilang."
+
+# История чата
+msgid "История диалогов"
+msgstr "Suhbatlar tarixi"
+
+msgid "История консультаций"
+msgstr "Maslahatlar tarixi"
+
+msgid "Поиск по истории..."
+msgstr "Tarixdan qidirish..."
+
+msgid "Нет диалогов"
+msgstr "Suhbatlar yo'q"
+
+msgid "История диалогов пуста"
+msgstr "Suhbatlar tarixi bo'sh"
+
+msgid "сообщ."
+msgstr "xabar"
+
+msgid "Удалить диалог?"
+msgstr "Suhbatni o'chirishni istaysizmi?"
+
+# Документы
+msgid "Мои документы"
+msgstr "Mening hujjatlarim"
+
+msgid "Шаблоны документов"
+msgstr "Hujjat shablonlari"
+
+msgid "Созданные документы"
+msgstr "Yaratilgan hujjatlar"
+
+msgid "Выберите тип документа"
+msgstr "Hujjat turini tanlang"
+
+msgid "Назад к документам"
+msgstr "Hujjatlarga qaytish"
+
+msgid "Язык документа"
+msgstr "Hujjat tili"
+
+# Тарифы
+msgid "Тарифные планы"
+msgstr "Tarif rejalari"
+
+msgid "Выберите тариф"
+msgstr "Tarifni tanlang"
+
+msgid "Начните бесплатно, перейдите на премиум когда будете готовы"
+msgstr "Bepul boshlang, tayyor bo'lganingizda premium-ga o'ting"
+
+msgid "вопросов/месяц"
+msgstr "savol/oy"
+
+msgid "мес"
+msgstr "oy"
+
+msgid "Генерация документов"
+msgstr "Hujjat yaratish"
+
+msgid "Голосовой ввод"
+msgstr "Ovozli kiritish"
+
+msgid "Приоритетная поддержка"
+msgstr "Ustuvor qo'llab-quvvatlash"
+
+msgid "Текущий тариф"
+msgstr "Joriy tarif"
+
+msgid "Выбрать"
+msgstr "Tanlash"
+
+msgid "Начать"
+msgstr "Boshlash"
+
+msgid "Конструктор"
+msgstr "Konstruktor"
+
+msgid "Оплата за каждый вопрос без подписки"
+msgstr "Obunasiz har bir savol uchun to'lov"
+
+msgid "за вопрос"
+msgstr "savol uchun"
+
+# Профиль
+msgid "Редактировать профиль"
+msgstr "Profilni tahrirlash"
+
+msgid "Сохранить"
+msgstr "Saqlash"
+
+msgid "Профиль обновлён"
+msgstr "Profil yangilandi"
+
+# Лендинг
+msgid "AI-консультант по законодательству УЗ"
+msgstr "O'zbekiston qonunchiligi bo'yicha AI-maslahatchi"
+
+msgid "Юридическая помощь"
+msgstr "Yuridik yordam"
+
+msgid "в один клик"
+msgstr "bir bosish bilan"
+
+msgid "Начать бесплатно"
+msgstr "Bepul boshlash"
+
+msgid "Смотреть тарифы"
+msgstr "Tariflarni ko'rish"
+
+msgid "3 бесплатных вопроса. Без карты."
+msgstr "3 ta bepul savol. Karta shart emas."
+
+msgid "Почему LexPlus?"
+msgstr "Nima uchun LexPlus?"
+
+msgid "Области права"
+msgstr "Huquq sohalari"
+
+msgid "Простые тарифы"
+msgstr "Oddiy tariflar"
+
+msgid "Популярный"
+msgstr "Mashhur"
+
+msgid "Выбрать тариф"
+msgstr "Tarifni tanlash"
+
+# Подвал
+msgid "Консультации носят информационный характер и не заменяют юридическую помощь профессионала."
+msgstr "Maslahatlar ma'lumot xarakterida bo'lib, mutaxassis yuridik yordamini almashtirmaydi."
+
+msgid "Условия"
+msgstr "Shartlar"
+
+msgid "Конфиденциальность"
+msgstr "Maxfiylik"
+
+# Сообщения
+msgid "Добро пожаловать в LexPlus!"
+msgstr "LexPlus'ga xush kelibsiz!"
+
+msgid "Вы вышли из системы"
+msgstr "Tizimdan chiqdingiz"
+
+# Поля форм
+msgid "Email"
+msgstr "Email"
+
+msgid "Полное имя"
+msgstr "To'liq ism"
+
+msgid "Телефон"
+msgstr "Telefon"
+
+msgid "Язык"
+msgstr "Til"
+
+msgid "Ваше полное имя"
+msgstr "To'liq ismingiz"
+
+msgid "Email или телефон"
+msgstr "Email yoki telefon"
+
+# Чат — AI
+msgid "AI Юрист"
+msgstr "AI Yurist"
+
+msgid "Я специализируюсь на законодательстве Республики Узбекистан. Спрашивайте на русском или узбекском языке."
+msgstr "Men O'zbekiston Respublikasi qonunchiligi bo'yicha ixtisoslashganman. Rus yoki o'zbek tilida so'rang."
+
+# Биллинг — новые строки
+msgid "Начните бесплатно или выберите план под ваши задачи"
+msgstr "Bepul boshlang yoki vazifalaringizga mos rejani tanlang"
+
+msgid "Ваш текущий тариф"
+msgstr "Sizning joriy tarifingiz"
+
+msgid "Действует до"
+msgstr "Amal qilish muddati"
+
+msgid "осталось дней"
+msgstr "kun qoldi"
+
+msgid "Осталось вопросов"
+msgstr "Savollar qoldi"
+
+msgid "из"
+msgstr "dan"
+
+msgid "Выберите платный тариф ниже"
+msgstr "Quyida to'lov tarifini tanlang"
+
+msgid "Ваш тариф"
+msgstr "Sizning tarifingiz"
+
+msgid "Бесплатный"
+msgstr "Bepul"
+
+msgid "вопроса всего"
+msgstr "ta savol jami"
+
+msgid "Генерация документов (AI)"
+msgstr "Hujjat yaratish (AI)"
+
+msgid "Базовый тариф"
+msgstr "Asosiy tarif"
+
+# Документы — новые строки
+msgid "AI создаст полноценный юридический документ"
+msgstr "AI to'liq yuridik hujjat yaratadi"
+
+msgid "На основе ваших данных AI сгенерирует готовый документ по законодательству РУз — со всеми разделами, правами, обязанностями и реквизитами. Генерация занимает 10-20 секунд."
+msgstr "Ma'lumotlaringiz asosida AI O'zR qonunchiligiga muvofiq tayyor hujjat yaratadi — barcha bo'limlar, huquqlar, majburiyatlar va rekvizitlar bilan. Yaratish 10-20 soniya oladi."
+
+msgid "Создать документ через AI"
+msgstr "AI orqali hujjat yaratish"
+
+msgid "AI создаёт документ..."
+msgstr "AI hujjat yaratyapti..."
+
+msgid "сек"
+msgstr "sek"
+
+msgid "AI создаст полноценный документ по законодательству Республики Узбекистан"
+msgstr "AI O'zbekiston Respublikasi qonunchiligiga muvofiq to'liq hujjat yaratadi"
+
+msgid "Документ успешно создан!"
+msgstr "Hujjat muvaffaqiyatli yaratildi!"
+
+msgid "AI сервис временно недоступен. Попробуйте позже."
+msgstr "AI xizmati vaqtincha mavjud emas. Keyinroq urinib ko'ring."
+
+msgid "Ошибка при создании документа. Попробуйте ещё раз."
+msgstr "Hujjat yaratishda xato. Qayta urinib ko'ring."
+
+msgid "Пожалуйста, заполните поля документа"
+msgstr "Iltimos, hujjat maydonlarini to'ldiring."
+
+msgid "Файл не найден"
+msgstr "Fayl topilmadi"
+
+msgid "Шаблоны документов не найдены."
+msgstr "Hujjat shablonlari topilmadi."
+
+msgid "Обратитесь к администратору."
+msgstr "Administratorga murojaat qiling."

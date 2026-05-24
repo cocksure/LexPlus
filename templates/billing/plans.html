@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Тарифные планы" %} — LexPlus{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="text-center mb-14">
+    <h1 class="text-4xl font-bold text-slate-900 mb-4">{% trans "Выберите тариф" %}</h1>
+    <p class="text-slate-600 text-lg">{% trans "Начните бесплатно или выберите план под ваши задачи" %}</p>
+  </div>
+
+  <!-- Текущий статус пользователя -->
+{#  {% if user.is_authenticated %}#}
+{#  <div class="mb-10 p-5 rounded-2xl {% if current_subscription %}bg-indigo-50 border border-indigo-200{% else %}bg-slate-50 border border-slate-200{% endif %}">#}
+{#    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">#}
+{#      <div>#}
+{#        <p class="text-sm text-slate-500 mb-1">{% trans "Ваш текущий тариф" %}</p>#}
+{#        {% if current_subscription %}#}
+{#          <p class="text-lg font-bold text-indigo-700">#}
+{#            {{ current_subscription.plan.name_ru }}#}
+{#          </p>#}
+{#          <p class="text-sm text-slate-500">#}
+{#            {% trans "Действует до" %}: {{ current_subscription.expires_at|date:"d.m.Y" }}#}
+{#            &nbsp;·&nbsp; {% trans "осталось дней" %}: {{ current_subscription.days_left }}#}
+{#          </p>#}
+{#        {% else %}#}
+{#          <p class="text-lg font-bold text-slate-700">#}
+{#            {% trans "Бесплатный" %}#}
+{#          </p>#}
+{#          <p class="text-sm text-slate-500">#}
+{#            {% trans "Осталось вопросов" %}: <strong>{{ user.questions_left }}</strong> {% trans "из" %} 3#}
+{#          </p>#}
+{#        {% endif %}#}
+{#      </div>#}
+{#      {% if not current_subscription %}#}
+{#      <div class="text-sm text-indigo-600 bg-white px-4 py-2 rounded-xl border border-indigo-200">#}
+{#        ⬇️ {% trans "Выберите платный тариф ниже" %}#}
+{#      </div>#}
+{#      {% endif %}#}
+{#    </div>#}
+{#  </div>#}
+{#  {% endif %}#}
+
+  <!-- Карточки планов: 1 бесплатный + 4 платных = 5 в одну строку на xl -->
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+
+    <!-- Бесплатный план (всегда показывается первым) -->
+    <div class="relative card border-2 {% if user.is_authenticated and not current_subscription %}border-indigo-500{% else %}border-transparent hover:border-indigo-200{% endif %} transition-all flex flex-col">
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-xl font-bold text-slate-800">{% trans "Бесплатный" %}</h3>
+          {% if user.is_authenticated and not current_subscription %}
+          <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-medium">{% trans "Ваш тариф" %}</span>
+          {% endif %}
+        </div>
+        <p class="text-sm text-slate-500 mb-4">Bepul</p>
+
+        <div class="mb-6">
+          <span class="text-3xl font-extrabold text-slate-700">0</span>
+          <span class="text-slate-500 text-sm"> UZS/{% trans "мес" %}</span>
+        </div>
+
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-slate-600"><strong>3</strong> {% trans "вопроса всего" %}</span>
+          </li>
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <span class="text-slate-400">{% trans "Генерация документов" %}</span>
+          </li>
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <span class="text-slate-400">{% trans "Голосовой ввод" %}</span>
+          </li>
+        </ul>
+      </div>
+
+      {% if user.is_authenticated and not current_subscription %}
+      <div class="w-full text-center py-3 bg-indigo-50 text-indigo-600 rounded-xl font-semibold text-sm">
+        ✓ {% trans "Текущий тариф" %}
+      </div>
+      {% elif not user.is_authenticated %}
+      <a href="{% url 'register' %}" class="w-full block text-center btn-secondary">
+        {% trans "Начать" %}
+      </a>
+      {% else %}
+      <div class="w-full text-center py-3 bg-slate-50 text-slate-400 rounded-xl text-sm">
+        {% trans "Базовый тариф" %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Платные планы из БД -->
+    {% for plan in plans %}
+    <div class="relative card border-2 {% if current_subscription and current_subscription.plan == plan %}border-indigo-500{% else %}border-transparent hover:border-indigo-200{% endif %} transition-all flex flex-col">
+
+      {% if plan.order == 2 %}
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
+        ⭐ {% trans "Популярный" %}
+      </div>
+      {% endif %}
+
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-xl font-bold text-slate-800">{{ plan.name_ru }}</h3>
+          {% if current_subscription and current_subscription.plan == plan %}
+          <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-medium">{% trans "Ваш тариф" %}</span>
+          {% endif %}
+        </div>
+        <p class="text-sm text-slate-500 mb-4">{{ plan.name_uz }}</p>
+
+        <div class="mb-6">
+          <span class="text-3xl font-extrabold text-indigo-600">{{ plan.price_display }}</span>
+          <span class="text-slate-500 text-sm"> UZS/{% trans "мес" %}</span>
+        </div>
+
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-slate-600"><strong>{{ plan.questions_per_month }}</strong> {% trans "вопросов/месяц" %}</span>
+          </li>
+          {% if plan.has_documents %}
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-slate-600">{% trans "Генерация документов (AI)" %}</span>
+          </li>
+          {% endif %}
+          {% if plan.has_voice %}
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-slate-600">{% trans "Голосовой ввод" %}</span>
+          </li>
+          {% endif %}
+          {% if plan.has_priority_support %}
+          <li class="flex items-center gap-2 text-sm">
+            <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-slate-600">{% trans "Приоритетная поддержка" %}</span>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      {% if user.is_authenticated %}
+        {% if current_subscription and current_subscription.plan == plan %}
+        <div class="w-full text-center py-3 bg-indigo-50 text-indigo-600 rounded-xl font-semibold text-sm">
+          ✓ {% trans "Текущий тариф" %}
+        </div>
+        {% else %}
+        <form method="post" action="{% url 'checkout' plan.id %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full {% if plan.order == 2 %}btn-primary{% else %}btn-secondary{% endif %}">
+            {% trans "Выбрать" %}
+          </button>
+        </form>
+        {% endif %}
+      {% else %}
+      <a href="{% url 'register' %}?next={% url 'plans' %}" class="w-full block text-center {% if plan.order == 2 %}btn-primary{% else %}btn-secondary{% endif %}">
+        {% trans "Начать" %}
+      </a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Конструктор (разовые вопросы) -->
+  <div class="mt-8 p-6 bg-amber-50 border border-amber-200 rounded-2xl text-center">
+    <h3 class="font-bold text-slate-800 mb-1">🔧 {% trans "Конструктор" %}</h3>
+    <p class="text-slate-600 mb-2">{% trans "Оплата за каждый вопрос без подписки" %}</p>
+    <p class="text-2xl font-bold text-amber-600">3 500 UZS {% trans "за вопрос" %}</p>
+  </div>
+</div>
+{% endblock %}

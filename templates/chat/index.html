@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Консультация" %} — LexPlus{% endblock %}
+
+{% block extra_head %}
+<style>
+.chat-bubble-user { @apply bg-indigo-600 text-white rounded-2xl rounded-tr-sm max-w-lg ml-auto px-4 py-3; }
+.chat-bubble-ai   { @apply bg-white border border-slate-100 shadow-sm rounded-2xl rounded-tl-sm max-w-2xl px-4 py-3; }
+.typing-dot       { animation: typingBounce 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: .2s; }
+.typing-dot:nth-child(3) { animation-delay: .4s; }
+@keyframes typingBounce { 0%,80%,100%{ transform: scale(0.7); opacity:.5 } 40%{ transform: scale(1); opacity:1 } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex h-[calc(100vh-4rem)] overflow-hidden" x-data="chatApp()">
+
+  <!-- Sidebar: conversation list (desktop) -->
+  <aside class="hidden md:flex flex-col w-72 bg-white border-r border-slate-100 flex-shrink-0">
+    <div class="p-4 border-b border-slate-100">
+      <a href="{% url 'chat' %}" class="btn-primary w-full text-center block">
+        + {% trans "Новый вопрос" %}
+      </a>
+    </div>
+    <div class="flex-1 overflow-y-auto p-2 space-y-1">
+      {% for conv in conversations %}
+      <a href="{% url 'chat-conversation' conv.id %}"
+         class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-indigo-50 transition-colors group
+           {% if conversation and conversation.id == conv.id %}bg-indigo-50 border border-indigo-200{% endif %}">
+        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-slate-700 truncate">{{ conv.title|default:"Новый диалог" }}</p>
+          <p class="text-xs text-slate-400">{{ conv.updated_at|timesince }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <p class="text-sm text-slate-400 text-center py-8">{% trans "Нет диалогов" %}</p>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Chat header -->
+    <div class="flex items-center justify-between px-4 py-3 bg-white border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-sm text-slate-800">{% trans "AI Юрист" %}</p>
+          <p class="text-xs text-emerald-500 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse inline-block"></span>
+            {% trans "Онлайн" %}
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-indigo-50 rounded-full px-3 py-1 text-sm">
+        <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="font-semibold text-indigo-700">{{ questions_left }}</span>
+        <span class="text-slate-500 text-xs">{% trans "осталось" %}</span>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-6 space-y-4 scroll-smooth">
+      {% if not conversation %}
+      <!-- Welcome screen -->
+      <div class="flex flex-col items-center justify-center h-full text-center py-16">
+        <div class="w-20 h-20 bg-indigo-100 rounded-3xl flex items-center justify-center mb-4">
+          <svg class="w-10 h-10 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2M6 5a2 2 0 110-4 2 2 0 010 4zm12 0a2 2 0 110-4 2 2 0 010 4z"/></svg>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">{% trans "Задайте вопрос юристу" %}</h2>
+        <p class="text-slate-500 mb-8 max-w-md">{% trans "Я специализируюсь на законодательстве Республики Узбекистан. Спрашивайте на русском или узбекском языке." %}</p>
+        <!-- Suggested questions -->
+        <!-- data-q + fillMessage() вместо '{{ q }}' в JS — безопасно к апострофам и спецсимволам -->
+        <div class="grid sm:grid-cols-2 gap-3 max-w-xl w-full">
+          {% for q in suggested_questions %}
+          <button data-q="{{ q|escapejs }}"
+                  onclick="fillMessage(this)"
+                  class="text-left p-3 bg-white border border-slate-200 rounded-xl hover:border-indigo-300 hover:bg-indigo-50 transition-all text-sm text-slate-600">
+            {{ q }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <!-- Existing messages -->
+      {% for message in conversation.messages.all %}
+      <div class="flex {% if message.role == 'user' %}justify-end{% else %}justify-start items-start gap-3{% endif %}">
+        {% if message.role == 'assistant' %}
+        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        {% endif %}
+        <div class="{% if message.role == 'user' %}chat-bubble-user{% else %}chat-bubble-ai{% endif %}">
+          <div class="prose prose-sm max-w-none {% if message.role == 'user' %}prose-invert{% endif %}">
+            {{ message.content|linebreaksbr }}
+          </div>
+          <p class="text-xs opacity-50 mt-2">{{ message.created_at|time:"H:i" }}</p>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <!-- AI typing indicator -->
+      <div id="typing-indicator" class="hidden flex items-start gap-3">
+        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="chat-bubble-ai flex items-center gap-1 py-4 px-5">
+          <span class="typing-dot w-2 h-2 bg-indigo-400 rounded-full"></span>
+          <span class="typing-dot w-2 h-2 bg-indigo-400 rounded-full"></span>
+          <span class="typing-dot w-2 h-2 bg-indigo-400 rounded-full"></span>
+        </div>
+      </div>
+
+      <!-- AI response (streaming) -->
+      <div id="ai-response-container" class="hidden flex items-start gap-3">
+        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="chat-bubble-ai max-w-2xl">
+          <div id="ai-response-content" class="prose prose-sm max-w-none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="border-t border-slate-100 bg-white p-4">
+      <form id="chat-form" @submit.prevent="sendMessage">
+        <div class="flex gap-3 items-end">
+          <div class="flex-1 relative">
+            <textarea
+              x-model="userMessage"
+              id="message-input"
+              rows="1"
+              @keydown.enter.exact.prevent="sendMessage"
+              @input="autoResize($event.target)"
+              placeholder="{% trans 'Задайте ваш юридический вопрос...' %}"
+              class="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-all max-h-32"
+              :disabled="isLoading"
+            ></textarea>
+          </div>
+          <button type="submit" :disabled="isLoading || !userMessage.trim()"
+                  class="btn-primary p-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0">
+            <svg x-show="!isLoading" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            <svg x-show="isLoading" class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-slate-400 mt-2 text-center">
+          {% trans "Enter для отправки. Ответы носят информационный характер." %}
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function chatApp() {
+  return {
+    userMessage: '',
+    isLoading: false,
+    conversationId: '{% if conversation %}{{ conversation.id }}{% endif %}',
+
+    setMessage(text) { this.userMessage = text; document.getElementById('message-input').focus(); },
+
+    autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+    },
+
+    async sendMessage() {
+      if (!this.userMessage.trim() || this.isLoading) return;
+
+      const msg = this.userMessage.trim();
+      this.userMessage = '';
+      this.isLoading = true;
+
+      // Add user bubble
+      this.appendUserBubble(msg);
+
+      // Show typing indicator
+      const typingEl = document.getElementById('typing-indicator');
+      typingEl.classList.remove('hidden');
+      this.scrollToBottom();
+
+      const url = this.conversationId
+        ? `/chat/${this.conversationId}/send/`
+        : `/chat/send/`;
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': this.getCsrf(),
+          },
+          body: `message=${encodeURIComponent(msg)}`,
+        });
+
+        typingEl.classList.add('hidden');
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let aiText = '';
+
+        const container = document.getElementById('ai-response-container');
+        const content = document.getElementById('ai-response-content');
+        container.classList.remove('hidden');
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value);
+          const lines = chunk.split('\n');
+
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
+            try {
+              const data = JSON.parse(line.slice(6));
+              if (data.type === 'conversation_id') this.conversationId = data.id;
+              if (data.type === 'chunk') {
+                aiText += data.content;
+                content.innerHTML = marked.parse(aiText);
+                this.scrollToBottom();
+              }
+              if (data.type === 'done') {
+                container.classList.add('hidden');
+                this.appendAiBubble(aiText);
+                aiText = '';
+                content.innerHTML = '';
+              }
+            } catch(e) {}
+          }
+        }
+      } catch(e) {
+        typingEl.classList.add('hidden');
+        this.appendErrorBubble();
+      } finally {
+        this.isLoading = false;
+      }
+    },
+
+    appendUserBubble(msg) {
+      const div = document.createElement('div');
+      div.className = 'flex justify-end animate-fade-in';
+      div.innerHTML = `<div class="chat-bubble-user"><p class="text-sm">${this.escHtml(msg)}</p></div>`;
+      document.getElementById('chat-messages').appendChild(div);
+      this.scrollToBottom();
+    },
+
+    appendAiBubble(text) {
+      const div = document.createElement('div');
+      div.className = 'flex items-start gap-3 animate-fade-in';
+      div.innerHTML = `
+        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex-shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="chat-bubble-ai max-w-2xl">
+          <div class="prose prose-sm max-w-none">${marked.parse(text)}</div>
+          <div class="flex gap-2 mt-3 pt-3 border-t border-slate-100">
+            <a href="/documents/create/" class="text-xs bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-3 py-1.5 rounded-lg font-medium transition-colors">
+              📄 Создать документ
+            </a>
+          </div>
+        </div>`;
+      document.getElementById('chat-messages').appendChild(div);
+      this.scrollToBottom();
+    },
+
+    appendErrorBubble() {
+      const div = document.createElement('div');
+      div.className = 'flex justify-start';
+      div.innerHTML = `<div class="chat-bubble-ai text-red-500 text-sm">Сервис временно недоступен. Попробуйте позже.</div>`;
+      document.getElementById('chat-messages').appendChild(div);
+    },
+
+    scrollToBottom() {
+      const el = document.getElementById('chat-messages');
+      el.scrollTop = el.scrollHeight;
+    },
+
+    getCsrf() {
+      return document.cookie.split(';').find(c => c.trim().startsWith('csrftoken='))?.split('=')[1] || '';
+    },
+
+    escHtml(t) {
+      return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+  }
+}
+
+// fillMessage: безопасно вставляет текст из data-q в поле чата
+// Используется кнопками suggested_questions вместо inline @click="setMessage('...')"
+function fillMessage(btn) {
+  var input = document.getElementById('message-input');
+  input.value = btn.dataset.q;
+  // Trigger Alpine x-model update
+  input.dispatchEvent(new Event('input'));
+  input.focus();
+}
+</script>
+{% endblock %}

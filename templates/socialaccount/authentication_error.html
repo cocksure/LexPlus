@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-red-50 to-orange-50 flex items-center justify-center px-4">
+  <div class="bg-white rounded-3xl shadow-xl p-8 max-w-md w-full text-center">
+    <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.07 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+      </svg>
+    </div>
+    <h2 class="text-xl font-bold text-slate-900 mb-2">{% trans "Ошибка входа" %}</h2>
+    <p class="text-slate-500 mb-6">{% trans "Не удалось войти через Google. Попробуйте ещё раз." %}</p>
+    <a href="{% url 'login' %}" class="btn-primary">{% trans "Вернуться ко входу" %}</a>
+  </div>
+</div>
+{% endblock %}

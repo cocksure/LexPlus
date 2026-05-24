@@ -1,0 +1,1441 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% get_current_language as LANG %}
+
+{% block title %}
+  {% if template %}{% if LANG == 'uz' %}{{ template.name_uz }}{% else %}{{ template.name_ru }}{% endif %} — LexPlus{% else %}Hujjat yaratish{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if template %}
+
+{{ prefill_data|json_script:"prefill-json" }}
+
+<!-- ══════════════════ TOP BAR ══════════════════ -->
+<div class="bg-white border-b border-slate-200 px-4 py-2.5 sticky top-0 z-30">
+  <div class="flex items-center justify-between gap-4">
+
+    <!-- Left: back + title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="{% url 'document-list' %}" class="text-slate-400 hover:text-slate-600 flex-shrink-0 p-1 rounded-lg hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <div class="min-w-0">
+        <h1 class="text-sm font-bold text-slate-900 truncate" id="page-title">
+          {% if LANG == 'uz' %}{{ template.name_uz }}{% else %}{{ template.name_ru }}{% endif %}
+        </h1>
+        <p class="text-xs text-slate-400 truncate" id="page-subtitle">
+          {% if LANG == 'uz' %}{{ template.name_ru }}{% else %}{{ template.name_uz }}{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: lang + actions -->
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <!-- Language -->
+      <div class="flex items-center gap-2">
+        <div class="flex gap-1 bg-slate-100 p-0.5 rounded-lg">
+          <button type="button" onclick="setLanguage('ru')" id="btn-lang-ru"
+                  class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all
+                         {% if LANG != 'uz' %}bg-white text-slate-800 shadow-sm{% else %}text-slate-500{% endif %}">
+            🇷🇺 RU
+          </button>
+          <button type="button" onclick="setLanguage('uz')" id="btn-lang-uz"
+                  class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all
+                         {% if LANG == 'uz' %}bg-white text-slate-800 shadow-sm{% else %}text-slate-500{% endif %}">
+            🇺🇿 UZ
+          </button>
+        </div>
+        {% if template and not has_uz_template %}
+        <span id="uz-notice"
+              class="hidden text-xs text-amber-600 bg-amber-50 border border-amber-200
+                     px-2 py-0.5 rounded-full whitespace-nowrap">
+          📄 RU tilida
+        </span>
+        {% endif %}
+      </div>
+
+      <!-- Download buttons -->
+      <form id="mainForm" method="post" class="flex items-center gap-1.5">
+        {% csrf_token %}
+        {% for field in template.required_fields %}
+        <input type="hidden" name="{{ field.name }}" id="hidden_{{ field.name }}">
+        {% endfor %}
+        <input type="hidden" name="language" id="hidden_language" value="{{ LANG|default:'ru' }}">
+
+        <button type="submit" id="btn-docx"
+                class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all active:scale-95 shadow-sm">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span id="btn-docx-text" class="hidden sm:inline">DOCX</span>
+        </button>
+        <button type="submit" id="btn-pdf"
+                class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition-all active:scale-95 shadow-sm">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span id="btn-pdf-text" class="hidden sm:inline">PDF</span>
+        </button>
+        <!-- Mobile preview toggle -->
+        <button type="button" id="mobile-preview-btn"
+                onclick="toggleMobilePreview()"
+                class="sm:hidden flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          👁
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MAIN LAYOUT ══════════════════ -->
+<div class="flex" id="main-layout" style="height:calc(100vh - 53px); overflow:hidden;">
+
+  <!-- ─── LEFT: Vertical tabs ─────────────────────────────── -->
+  <div class="flex-shrink-0 flex bg-white border-r border-slate-200" id="left-panel" style="width:840px;">
+
+    <!-- Tab navigation -->
+    <div class="flex-shrink-0 border-r border-slate-100 overflow-y-auto py-3" id="tab-nav" style="width:310px; background:#f8fafc;">
+      {% for tab, tab_fields in tab_fields_list %}
+      <button type="button"
+              onclick="switchTab('{{ tab.key }}')"
+              id="tab-btn-{{ tab.key }}"
+              data-tab="{{ tab.key }}"
+              data-count="{{ tab_fields|length }}"
+              data-label-ru="{{ tab.ru }}"
+              data-label-uz="{{ tab.uz }}"
+              class="tab-nav-btn w-full text-left px-3 py-3 flex items-center justify-between gap-2 transition-all border-l-2
+                     {% if forloop.first %}border-blue-500 bg-blue-50 text-blue-700{% else %}border-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-700{% endif %}">
+        <span class="tab-nav-label text-xs font-semibold leading-tight">
+          {% if LANG == 'uz' %}{{ tab.uz }}{% else %}{{ tab.ru }}{% endif %}
+        </span>
+        <span class="tab-badge flex-shrink-0 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center
+                     {% if forloop.first %}bg-blue-200 text-blue-700{% else %}bg-slate-200 text-slate-500{% endif %}"
+              id="tab-badge-{{ tab.key }}">{{ tab_fields|length }}</span>
+      </button>
+      {% endfor %}
+
+      <!-- Divider + lang hint -->
+      <div class="mx-3 mt-4 pt-4 border-t border-slate-200">
+        <p class="text-xs text-slate-400 leading-tight" id="ui-hint">
+          {% if LANG == 'uz' %}Maydonlarga bosing{% else %}Нажмите на поля{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <!-- Form fields area (remaining) -->
+    <div class="flex-1 overflow-y-auto" id="form-area" style="background:#fff;">
+
+      {% for tab, tab_fields in tab_fields_list %}
+      <div id="tab-panel-{{ tab.key }}"
+           class="tab-panel {% if not forloop.first %}hidden{% endif %} p-5 space-y-5">
+
+        <!-- Tab heading -->
+        <div class="pb-3 border-b border-slate-100">
+          <h2 class="text-sm font-bold text-slate-800 tab-heading"
+              data-ru="{{ tab.ru }}" data-uz="{{ tab.uz }}">
+            {% if LANG == 'uz' %}{{ tab.uz }}{% else %}{{ tab.ru }}{% endif %}
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5 tab-field-count"
+             data-count="{{ tab_fields|length }}">
+            {{ tab_fields|length }}
+            <span class="tab-field-word">{% if LANG == 'uz' %}ta maydon{% else %}поля{% endif %}</span>
+          </p>
+        </div>
+
+        {% for field in tab_fields %}
+        <div class="field-wrap" data-field="{{ field.name }}">
+          <label class="field-label block text-xs font-bold text-slate-600 mb-2"
+                 for="inp_{{ field.name }}"
+                 data-label-ru="{{ field.label_ru }}"
+                 data-label-uz="{{ field.label_uz|default:field.label_ru }}">
+            {% if LANG == 'uz' and field.label_uz %}{{ field.label_uz }}{% else %}{{ field.label_ru }}{% endif %}
+            <span class="text-rose-400 ml-0.5">*</span>
+          </label>
+
+          {% if field.type == 'textarea' %}
+          <textarea id="inp_{{ field.name }}" data-field="{{ field.name }}"
+                    data-label-ru="{{ field.label_ru }}"
+                    data-label-uz="{{ field.label_uz|default:field.label_ru }}"
+                    rows="3"
+                    placeholder="{% if LANG == 'uz' and field.label_uz %}{{ field.label_uz }}{% else %}{{ field.label_ru }}{% endif %}"
+                    class="doc-field w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800
+                           focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-y
+                           transition-all placeholder:text-slate-400 bg-slate-50 hover:border-slate-300"></textarea>
+
+          {% elif field.type == 'date' %}
+          <input type="date" id="inp_{{ field.name }}" data-field="{{ field.name }}"
+                 data-label-ru="{{ field.label_ru }}"
+                 data-label-uz="{{ field.label_uz|default:field.label_ru }}"
+                 min="2000-01-01" max="2099-12-31"
+                 class="doc-field w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800
+                        focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100
+                        transition-all bg-slate-50 hover:border-slate-300">
+
+          {% elif field.type == 'money' %}
+          <div class="relative">
+            <input type="text" id="inp_{{ field.name }}" data-field="{{ field.name }}"
+                   data-label-ru="{{ field.label_ru }}"
+                   data-label-uz="{{ field.label_uz|default:field.label_ru }}"
+                   inputmode="numeric" placeholder="1 000 000"
+                   class="doc-field money-input w-full border-2 border-slate-200 rounded-xl px-4 py-3 pr-14
+                          text-sm text-slate-800 focus:outline-none focus:border-blue-400 focus:ring-2
+                          focus:ring-blue-100 transition-all bg-slate-50 hover:border-slate-300 placeholder:text-slate-400">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">UZS</span>
+          </div>
+
+          {% elif field.type == 'court' %}
+          <!-- Searchable court dropdown -->
+          <div class="court-wrap relative" data-field="{{ field.name }}">
+            <div class="relative">
+              <input type="text" id="inp_{{ field.name }}"
+                     data-field="{{ field.name }}"
+                     data-label-ru="{{ field.label_ru }}"
+                     data-label-uz="{{ field.label_uz|default:field.label_ru }}"
+                     autocomplete="off" spellcheck="false"
+                     placeholder="{% if LANG == 'uz' %}Sud nomini kiriting...{% else %}Введите название суда...{% endif %}"
+                     class="doc-field court-input w-full border-2 border-slate-200 rounded-xl pl-4 pr-9 py-3 text-sm text-slate-800
+                            focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100
+                            transition-all bg-slate-50 hover:border-slate-300 placeholder:text-slate-400">
+              <div class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+            <!-- Dropdown list -->
+            <div id="court-dd-{{ field.name }}"
+                 class="court-dd absolute z-50 left-0 right-0 mt-0.5 bg-white border border-slate-200
+                        rounded-lg shadow-lg hidden overflow-hidden"
+                 style="max-height:220px; overflow-y:auto;">
+              <div class="court-dd-empty px-3 py-2 text-xs text-slate-400 hidden">
+                {% if LANG == 'uz' %}Topilmadi{% else %}Ничего не найдено{% endif %}
+              </div>
+              <ul class="court-dd-list py-1"></ul>
+            </div>
+          </div>
+
+          {% elif field.type == 'number' %}
+          <input type="number" id="inp_{{ field.name }}" data-field="{{ field.name }}"
+                 data-label-ru="{{ field.label_ru }}"
+                 data-label-uz="{{ field.label_uz|default:field.label_ru }}"
+                 min="0" step="1" placeholder="0"
+                 class="doc-field w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800
+                        focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100
+                        transition-all bg-slate-50 hover:border-slate-300">
+
+          {% else %}
+          <input type="text" id="inp_{{ field.name }}" data-field="{{ field.name }}"
+                 data-label-ru="{{ field.label_ru }}"
+                 data-label-uz="{{ field.label_uz|default:field.label_ru }}"
+                 placeholder="{% if LANG == 'uz' and field.label_uz %}{{ field.label_uz }}{% else %}{{ field.label_ru }}{% endif %}"
+                 class="doc-field w-full border-2 border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800
+                        focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100
+                        transition-all placeholder:text-slate-400 bg-slate-50 hover:border-slate-300">
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <!-- Prev / Next -->
+        <div class="flex gap-2 pt-2">
+          {% if not forloop.first %}
+          <button type="button" onclick="prevTab('{{ tab.key }}')"
+                  data-nav-prev="1"
+                  class="flex-1 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600
+                         hover:bg-slate-50 transition-all">
+            ← <span data-txt-prev="">{% if LANG == 'uz' %}Oldingi{% else %}Назад{% endif %}</span>
+          </button>
+          {% endif %}
+          {% if not forloop.last %}
+          <button type="button" onclick="nextTab('{{ tab.key }}')"
+                  data-nav-next="1"
+                  class="flex-1 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white
+                         transition-all active:scale-95">
+            <span data-txt-next="">{% if LANG == 'uz' %}Keyingi{% else %}Далее{% endif %}</span> →
+          </button>
+          {% else %}
+          <!-- Last tab: Download button -->
+          <button type="button" onclick="submitDoc()"
+                  id="final-btn"
+                  class="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white
+                         transition-all active:scale-95">
+            ⬇ <span data-txt-dl="">{% if LANG == 'uz' %}Yuklab olish{% else %}Скачать{% endif %}</span>
+          </button>
+          {% endif %}
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ─── RIGHT: Document preview ──────────────────────────── -->
+  <div class="flex-1 overflow-y-auto" id="preview-panel" style="background:#f1f5f9;">
+
+    <!-- Mobile: close preview bar -->
+    <div id="mobile-close-preview"
+         class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 py-2.5 items-center justify-between gap-3">
+      <span class="text-xs font-semibold text-slate-700">
+        📄 {% if LANG == 'uz' %}Hujjat ko'rinishi{% else %}Предпросмотр документа{% endif %}
+      </span>
+      <button type="button" onclick="toggleMobilePreview()"
+              class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        {% if LANG == 'uz' %}Yopish{% else %}Закрыть{% endif %}
+      </button>
+    </div>
+
+    <!-- Preview header bar -->
+    <div class="sticky top-0 z-10 px-6 py-2 flex items-center justify-between"
+         style="background:rgba(241,245,249,0.95); backdrop-filter:blur(4px);">
+      <span class="text-xs text-slate-500 font-medium" id="ui-preview-label">
+        📄 {% if LANG == 'uz' %}Ko'rinish (real vaqt){% else %}Предпросмотр (в реальном времени){% endif %}
+      </span>
+      <div class="flex items-center gap-3 text-xs text-slate-400">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+          <span id="ui-status-empty">{% if LANG == 'uz' %}Bo'sh{% else %}Пусто{% endif %}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span>
+          <span id="ui-status-active">{% if LANG == 'uz' %}Faol{% else %}Активно{% endif %}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block"></span>
+          <span id="ui-status-filled">{% if LANG == 'uz' %}To'ldirilgan{% else %}Заполнено{% endif %}</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Ready banner -->
+    <div id="ready-banner" style="display:none"
+         class="mx-6 mt-2 mb-0 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-emerald-800" id="ui-banner-title">
+            {% if LANG == 'uz' %}Hujjat tayyor!{% else %}Документ готов!{% endif %}
+          </p>
+          <p class="text-xs text-emerald-600" id="ui-banner-sub">
+            {% if LANG == 'uz' %}Barcha maydonlar to'ldirildi{% else %}Все поля заполнены{% endif %}
+          </p>
+        </div>
+      </div>
+      <button id="banner-btn" type="button"
+              class="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold
+                     px-4 py-2 rounded-xl text-xs shadow transition-all active:scale-95">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        DOCX + PDF
+      </button>
+    </div>
+
+    <!-- A4 page -->
+    <div class="mx-6 my-4">
+      <div class="bg-white shadow-xl rounded-sm mx-auto"
+           style="max-width:210mm; min-height:297mm; font-family:'Times New Roman',Times,serif; font-size:12pt;">
+        <!-- Gold left border (yurxizmat.uz style) -->
+        <div style="display:flex; height:100%;">
+          <div style="width:4px; background:linear-gradient(to bottom,#f59e0b,#fbbf24); border-radius:2px 0 0 2px; flex-shrink:0;"></div>
+          <div style="flex:1; padding:2cm 1.8cm 2.5cm 2.5cm;">
+            <div id="preview-content" class="text-slate-900" style="word-break:break-word;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ STYLES ══════════════════ -->
+<style>
+  /* Active tab highlight */
+  .tab-nav-btn.tab-active {
+    border-left-color: #3b82f6 !important;
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+  }
+  .tab-nav-btn.tab-active .tab-badge {
+    background: #bfdbfe !important;
+    color: #1d4ed8 !important;
+  }
+
+  /* Field focus ring on left */
+  .field-wrap.active-wrap .field-label { color: #2563eb; }
+  .field-wrap.active-wrap .doc-field { border-color: #93c5fd; }
+
+  /* Preview animations */
+  @keyframes blink-border {
+    0%,100% { box-shadow: 0 0 0 2px rgba(59,130,246,0.5); }
+    50%      { box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
+  }
+  .preview-active { animation: blink-border 1.2s ease-in-out infinite; }
+
+  /* Doc styles */
+  #preview-content .doc-title    { text-align:center; font-weight:700; font-size:13pt; margin:0 0 20px; }
+  #preview-content .doc-location { display:flex; justify-content:space-between; margin:0 0 18px; }
+  #preview-content .doc-section  { font-weight:700; font-size:11pt; margin:16px 0 6px; text-transform:uppercase; }
+  #preview-content .doc-body     { text-align:justify; margin:0 0 8px; line-height:1.85; hyphens:auto; }
+  #preview-content .doc-sign     { margin:4px 0; }
+  #preview-content .doc-sign-block { display:flex; justify-content:space-between; margin:18px 0 0; gap:30px; }
+  #preview-content .doc-sign-block > div { flex:1; line-height:2; }
+
+  /* Court dropdown */
+  .court-dd { font-size: 13px; }
+  .court-dd-item {
+    padding: 7px 12px;
+    cursor: pointer;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.1s;
+  }
+  .court-dd-item:hover, .court-dd-item.highlighted { background: #eff6ff; color: #1d4ed8; }
+  .court-dd-item mark { background: #dbeafe; color: #1e40af; border-radius: 2px; }
+  .court-dd { scrollbar-width: thin; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media (max-width: 767px) {
+    /* Editing form: stack vertically */
+    #main-layout {
+      flex-direction: column !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #left-panel {
+      width: 100% !important;
+      flex-direction: column !important;
+      height: auto !important;
+      max-height: none !important;
+    }
+    /* Tab nav → horizontal scroll */
+    #tab-nav {
+      width: 100% !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      border-right: none !important;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 0 !important;
+      display: flex !important;
+      scrollbar-width: none;
+    }
+    #tab-nav::-webkit-scrollbar { display: none; }
+    #tab-nav .tab-nav-btn {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      border-left: none !important;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      padding: 12px 14px !important;
+      border-radius: 0 !important;
+    }
+    #tab-nav .tab-nav-btn.tab-active {
+      border-left-color: transparent !important;
+      border-bottom-color: #3b82f6 !important;
+    }
+    #tab-nav > div { display: none !important; } /* hide lang hint */
+    /* Form area: full width */
+    #form-area { min-height: 300px; }
+    /* Preview: hidden by default, shown as fixed overlay */
+    #preview-panel { display: none !important; }
+    #preview-panel.mobile-visible {
+      display: flex !important;
+      flex-direction: column;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 45 !important;
+      background: #f1f5f9 !important;
+      overflow-y: auto !important;
+    }
+    /* Mobile close preview bar */
+    #mobile-close-preview { display: flex !important; }
+    /* Selection layout: stack */
+    #select-layout { flex-direction: column !important; }
+    /* Category sidebar → horizontal pills */
+    #cat-sidebar {
+      width: 100% !important;
+      height: auto !important;
+      position: static !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      border-right: none !important;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 12px !important;
+      display: flex !important;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+    #cat-sidebar::-webkit-scrollbar { display: none; }
+    #cat-sidebar .cat-btn {
+      flex-shrink: 0 !important;
+      width: auto !important;
+      border-left: none !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 20px !important;
+      padding: 6px 12px !important;
+      white-space: nowrap !important;
+      background: white;
+    }
+    #cat-sidebar .cat-btn.cat-active {
+      border-color: #3b82f6 !important;
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+    }
+    #cat-sidebar > div { display: none !important; } /* hide AI link */
+    /* List: stack action buttons */
+    .doc-actions { flex-wrap: wrap; gap: 4px !important; }
+    /* List: hide separator on mobile */
+    .doc-sep { display: none !important; }
+  }
+  @media (min-width: 768px) {
+    #mobile-close-preview { display: none !important; }
+  }
+</style>
+
+<!-- ══════════════════ JAVASCRIPT ══════════════════ -->
+<script>
+(function () {
+
+  /* ── Django data ── */
+  var TPL_RU = "{{ template.template_content_ru|escapejs }}";
+  var TPL_UZ = "{{ template.template_content_uz|default:template.template_content_ru|escapejs }}";
+  /* json_script filtri XSS-xavfsiz JSON chiqaradi */
+  var _pEl = document.getElementById('prefill-json');
+  var PREFILL = _pEl ? JSON.parse(_pEl.textContent) : {};
+  var PREFILL_LANG = "{{ prefill_lang|escapejs }}";
+  var activeLang = PREFILL_LANG || "{{ LANG|default:'ru' }}";
+  var currentTpl = (activeLang === 'uz') ? TPL_UZ : TPL_RU;
+  var activeField = null;
+  var OB = '{' + '{';
+  var CB = '}' + '}';
+
+  /* ── Tab order (from Django context) ── */
+  var TAB_KEYS = [{% for tab, _ in tab_fields_list %}'{{ tab.key }}'{% if not forloop.last %},{% endif %}{% endfor %}];
+  var currentTabIdx = 0;
+
+  /* ── DOM refs ── */
+  var previewEl  = document.getElementById('preview-content');
+  var panelEl    = document.getElementById('preview-panel');
+  var bannerEl   = document.getElementById('ready-banner');
+  var bannerBtn  = document.getElementById('banner-btn');
+  var mainForm   = document.getElementById('mainForm');
+  var fields     = document.querySelectorAll('.doc-field');
+
+  /* ── i18n ── */
+  var I18N = {
+    'ui-preview-label': { ru:'📄 Предпросмотр (в реальном времени)', uz:"📄 Ko'rinish (real vaqt)" },
+    'ui-status-empty':  { ru:'Пусто',      uz:"Bo'sh" },
+    'ui-status-active': { ru:'Активно',    uz:'Faol' },
+    'ui-status-filled': { ru:'Заполнено',  uz:"To'ldirilgan" },
+    'ui-hint':          { ru:'Нажмите на поле — место в документе подсветится', uz:'Maydon ustiga bosing — hujjatdagi joy belgilanadi' },
+    'ui-banner-title':  { ru:'Документ готов!',    uz:'Hujjat tayyor!' },
+    'ui-banner-sub':    { ru:'Все поля заполнены', uz:"Barcha maydonlar to'ldirildi" },
+  };
+
+  /* ── Tab switching ── */
+  window.switchTab = function (key) {
+    var idx = TAB_KEYS.indexOf(key);
+    if (idx < 0) return;
+    currentTabIdx = idx;
+
+    /* Panels */
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+    var panel = document.getElementById('tab-panel-' + key);
+    if (panel) panel.classList.remove('hidden');
+
+    /* Nav buttons */
+    document.querySelectorAll('.tab-nav-btn').forEach(function (b) {
+      b.classList.remove('tab-active', 'border-blue-500', 'bg-blue-50', 'text-blue-700');
+      b.classList.add('border-transparent', 'text-slate-500');
+    });
+    var activeBtn = document.getElementById('tab-btn-' + key);
+    if (activeBtn) {
+      activeBtn.classList.add('tab-active', 'border-blue-500', 'bg-blue-50', 'text-blue-700');
+      activeBtn.classList.remove('border-transparent', 'text-slate-500');
+    }
+
+    /* Update badge colours */
+    document.querySelectorAll('[id^="tab-badge-"]').forEach(function (b) {
+      b.className = b.className.replace(/bg-blue-\d+/g,'bg-slate-200').replace(/text-blue-\d+/g,'text-slate-500');
+    });
+    var activeBadge = document.getElementById('tab-badge-' + key);
+    if (activeBadge) {
+      activeBadge.className = activeBadge.className.replace(/bg-slate-\d+/g,'bg-blue-200').replace(/text-slate-\d+/g,'text-blue-700');
+    }
+
+    /* Scroll tab nav button into view */
+    if (activeBtn) activeBtn.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+
+  window.nextTab = function (currentKey) {
+    var idx = TAB_KEYS.indexOf(currentKey);
+    if (idx < TAB_KEYS.length - 1) switchTab(TAB_KEYS[idx + 1]);
+  };
+
+  window.prevTab = function (currentKey) {
+    var idx = TAB_KEYS.indexOf(currentKey);
+    if (idx > 0) switchTab(TAB_KEYS[idx - 1]);
+  };
+
+  window.submitDoc = function () {
+    var empty = [];
+    fields.forEach(function (el) { if (!el.value.trim()) empty.push(el); });
+    if (empty.length > 0) {
+      /* Find which tab has the first empty field */
+      var firstEmpty = empty[0];
+      var wrap = firstEmpty.closest('[id^="tab-panel-"]');
+      if (wrap) {
+        var tabKey = wrap.id.replace('tab-panel-', '');
+        switchTab(tabKey);
+        setTimeout(function () { firstEmpty.focus(); firstEmpty.scrollIntoView({ behavior:'smooth', block:'center' }); }, 100);
+      }
+      /* Red highlight */
+      empty.forEach(function (el) {
+        el.classList.add('!border-rose-400', '!ring-2', '!ring-rose-100');
+        el.addEventListener('input', function () {
+          el.classList.remove('!border-rose-400', '!ring-2', '!ring-rose-100');
+        }, { once: true });
+      });
+      return;
+    }
+    sync();
+    if (mainForm) mainForm.submit();
+  };
+
+  /* ── Language switch ── */
+  window.setLanguage = function (lang) {
+    activeLang = lang;
+    currentTpl = (lang === 'uz') ? TPL_UZ : TPL_RU;
+    document.getElementById('hidden_language').value = lang;
+
+    /* Lang buttons */
+    var bru = document.getElementById('btn-lang-ru');
+    var buz = document.getElementById('btn-lang-uz');
+    var ON  = 'lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-white text-slate-800 shadow-sm';
+    var OFF = 'lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-500';
+    bru.className = (lang === 'ru') ? ON : OFF;
+    buz.className = (lang === 'uz') ? ON : OFF;
+
+    /* Show/hide "RU tilida" notice for templates without UZ content */
+    var uzNotice = document.getElementById('uz-notice');
+    if (uzNotice) {
+      if (lang === 'uz') uzNotice.classList.remove('hidden');
+      else uzNotice.classList.add('hidden');
+    }
+
+    /* Static i18n texts */
+    Object.keys(I18N).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = I18N[id][lang] || I18N[id]['ru'];
+    });
+
+    /* Field labels */
+    document.querySelectorAll('.field-label[data-label-ru]').forEach(function (lbl) {
+      var t = (lang === 'uz' ? (lbl.dataset.labelUz || lbl.dataset.labelRu) : lbl.dataset.labelRu) || '';
+      lbl.innerHTML = t + ' <span class="text-rose-400 ml-0.5">*</span>';
+    });
+
+    /* Placeholders */
+    document.querySelectorAll('.doc-field[data-label-ru]').forEach(function (inp) {
+      if (inp.type === 'date' || inp.type === 'number') return;
+      if (inp.classList.contains('court-input')) {
+        inp.placeholder = (lang === 'uz') ? 'Sud nomini kiriting...' : 'Введите название суда...';
+        return;
+      }
+      if (inp.classList.contains('phone-input')) {
+        inp.placeholder = '+998 XX XXX XX XX';
+        return;
+      }
+      inp.placeholder = (lang === 'uz' ? (inp.dataset.labelUz || inp.dataset.labelRu) : inp.dataset.labelRu) || '';
+    });
+
+    /* Tab nav labels (sidebar) */
+    document.querySelectorAll('.tab-nav-btn').forEach(function (btn) {
+      var span = btn.querySelector('.tab-nav-label');
+      var ruLbl = btn.getAttribute('data-label-ru');
+      var uzLbl = btn.getAttribute('data-label-uz');
+      if (span && ruLbl) span.textContent = (lang === 'uz') ? (uzLbl || ruLbl) : ruLbl;
+    });
+
+    /* Tab panel headings */
+    document.querySelectorAll('.tab-heading[data-ru]').forEach(function (h) {
+      h.textContent = (lang === 'uz') ? h.dataset.uz : h.dataset.ru;
+    });
+
+    /* Tab field count words ("поля" / "ta maydon") */
+    document.querySelectorAll('.tab-field-word').forEach(function (s) {
+      s.textContent = (lang === 'uz') ? 'ta maydon' : 'поля';
+    });
+
+    /* Prev buttons */
+    document.querySelectorAll('[data-txt-prev]').forEach(function (s) {
+      s.textContent = (lang === 'uz') ? 'Oldingi' : 'Назад';
+    });
+
+    /* Next buttons */
+    document.querySelectorAll('[data-txt-next]').forEach(function (s) {
+      s.textContent = (lang === 'uz') ? 'Keyingi' : 'Далее';
+    });
+
+    /* Final download button */
+    document.querySelectorAll('[data-txt-dl]').forEach(function (s) {
+      s.textContent = (lang === 'uz') ? 'Yuklab olish' : 'Скачать';
+    });
+
+    render();
+  };
+
+  /* ── Main render ── */
+  function render() {
+    if (!currentTpl) {
+      previewEl.innerHTML = '<span style="color:#94a3b8">Shablon yuklanmagan</span>';
+      return;
+    }
+
+    var allFilled = true;
+    fields.forEach(function (el) { if (!el.value.trim()) allFilled = false; });
+
+    /* Build replacement map */
+    var repMap = {};
+    fields.forEach(function (el) {
+      var fname = el.dataset.field;
+      var val   = el.value.trim();
+      var safe  = val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      var lru   = el.getAttribute('data-label-ru') || fname;
+      var luz   = el.getAttribute('data-label-uz') || lru;
+      var label = (activeLang === 'uz') ? luz : lru;
+      var isAct = (fname === activeField);
+      var ph    = OB + fname + CB;
+
+      if (val) {
+        repMap[ph] = isAct
+          ? '<mark id="pf-' + fname + '" class="preview-active" style="background:#dbeafe;color:#1d4ed8;'
+            + 'padding:1px 5px;border-radius:4px;font-weight:700;outline:2px solid #3b82f6;outline-offset:1px;">'
+            + safe + '</mark>'
+          : '<strong style="color:#0f172a;">' + safe + '</strong>';
+      } else {
+        repMap[ph] = isAct
+          ? '<span id="pf-' + fname + '" class="preview-active" style="display:inline-block;'
+            + 'background:#eff6ff;color:#2563eb;border:2px solid #3b82f6;border-radius:4px;'
+            + 'padding:0 6px;font-style:italic;font-size:0.9em;">✏ ' + label + '</span>'
+          : '<span style="background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:4px;'
+            + 'font-style:italic;font-size:0.9em;">' + label + '</span>';
+      }
+    });
+
+    /* Format paragraphs */
+    var rawParas = currentTpl.split(/\n\n+/);
+    var htmlParts = [];
+
+    rawParas.forEach(function (rawPara, idx) {
+      rawPara = rawPara.trim();
+      if (!rawPara) return;
+
+      var text = rawPara;
+      for (var ph in repMap) { text = text.split(ph).join(repMap[ph]); }
+      var inner = text.replace(/\n/g, '<br>');
+
+      /* TITLE */
+      if (idx === 0) {
+        htmlParts.push('<p class="doc-title">' + inner + '</p>');
+        return;
+      }
+      /* LOCATION/DATE (idx==1 with 4+ spaces) */
+      if (idx === 1 && /\s{4,}/.test(rawPara)) {
+        var sides = text.split(/\s{4,}/);
+        if (sides.length >= 2) {
+          htmlParts.push('<p class="doc-location"><span>' + sides[0].trim() + '</span><span>' + sides.slice(1).join(' ').trim() + '</span></p>');
+          return;
+        }
+      }
+      /* SIGN BLOCK with keywords */
+      if (/__{3,}/.test(rawPara) || /ПРОДАВЕЦ:|ПОКУПАТЕЛЬ:|SOTUVCHI:|XARIDOR:|ЗАЙМОДАВЕЦ:|ЗАЁМЩИК:|QARZ BERUVCHI:|QARZ OLUVCHI:|АРЕНДОДАТЕЛЬ:|АРЕНДАТОР:|IJARA BERUVCHI:|IJARADOR:|ЗАКАЗЧИК:|ИСПОЛНИТЕЛЬ:|BUYURTMACHI:|IJROCHI:|ISH BERUVCHI:|XODIM:|ПОДПИСИ/.test(rawPara)) {
+        var signLines = rawPara.split('\n');
+        var hasCol = signLines.some(function(l){return /\s{4,}/.test(l);});
+        if (hasCol) {
+          var lC=[], rC=[];
+          signLines.forEach(function(line){
+            var s=line.split(/\s{4,}/);
+            var lF=s[0]||'', rF=s.slice(1).join(' ')||'';
+            for(var p in repMap){lF=lF.split(p).join(repMap[p]);rF=rF.split(p).join(repMap[p]);}
+            lC.push(lF.trim());rC.push(rF.trim());
+          });
+          htmlParts.push('<div class="doc-sign-block"><div>'+lC.join('<br>')+'</div><div>'+rC.join('<br>')+'</div></div>');
+          return;
+        }
+        htmlParts.push('<p class="doc-sign">' + inner + '</p>');
+        return;
+      }
+      /* TWO-COLUMN without keywords */
+      if (/\s{4,}/.test(rawPara) && !/^\d+\./.test(rawPara)) {
+        var sl2=rawPara.split('\n'), lC2=[], rC2=[];
+        sl2.forEach(function(line){
+          var s2=line.split(/\s{4,}/);
+          var lF2=s2[0]||'', rF2=s2.slice(1).join(' ')||'';
+          for(var p2 in repMap){lF2=lF2.split(p2).join(repMap[p2]);rF2=rF2.split(p2).join(repMap[p2]);}
+          lC2.push(lF2.trim());rC2.push(rF2.trim());
+        });
+        htmlParts.push('<div class="doc-sign-block"><div>'+lC2.join('<br>')+'</div><div>'+rC2.join('<br>')+'</div></div>');
+        return;
+      }
+      /* SECTION HEADING */
+      if (/^\d+\.\s+\S/.test(rawPara) && !/^\d+\.\d/.test(rawPara)) {
+        htmlParts.push('<p class="doc-section">' + inner + '</p>');
+        return;
+      }
+      /* BODY */
+      htmlParts.push('<p class="doc-body">' + inner + '</p>');
+    });
+
+    previewEl.innerHTML = htmlParts.join('');
+
+    /* Scroll to active */
+    if (activeField) {
+      var tgt = document.getElementById('pf-' + activeField);
+      if (tgt && panelEl) {
+        var top = tgt.getBoundingClientRect().top - panelEl.getBoundingClientRect().top;
+        panelEl.scrollTop += top - panelEl.clientHeight / 2;
+      }
+    }
+
+    /* Banner */
+    if (bannerEl) bannerEl.style.display = allFilled ? 'flex' : 'none';
+
+    /* DOCX/PDF buttons */
+    var dl = (activeLang === 'uz') ? 'Yuklab olish' : 'Скачать';
+    var bd = document.getElementById('btn-docx-text');
+    var bp = document.getElementById('btn-pdf-text');
+    if (allFilled) {
+      if (bd) bd.textContent = '✅ DOCX';
+      if (bp) bp.textContent = '✅ PDF';
+    } else {
+      if (bd) bd.textContent = 'DOCX';
+      if (bp) bp.textContent = 'PDF';
+    }
+
+    /* Update tab completion badges */
+    document.querySelectorAll('.tab-panel').forEach(function (panel) {
+      var key = panel.id.replace('tab-panel-', '');
+      var badge = document.getElementById('tab-badge-' + key);
+      if (!badge) return;
+      var panelFields = panel.querySelectorAll('.doc-field');
+      var filled = 0;
+      panelFields.forEach(function(f){ if(f.value.trim()) filled++; });
+      var total = panelFields.length;
+      badge.textContent = filled + '/' + total;
+      if (filled === total && total > 0) {
+        badge.style.background = '#bbf7d0';
+        badge.style.color = '#166534';
+      } else {
+        badge.style.background = '';
+        badge.style.color = '';
+      }
+    });
+  }
+
+  /* ── Sync hidden fields ── */
+  function sync() {
+    fields.forEach(function (el) {
+      var h = document.getElementById('hidden_' + el.dataset.field);
+      if (h) h.value = el.classList.contains('money-input') ? el.value.replace(/\s/g,'') : el.value;
+    });
+  }
+
+  /* ── Money formatting ── */
+  fields.forEach(function (el) {
+    if (el.classList.contains('money-input')) {
+      el.addEventListener('input', function () {
+        var raw = this.value.replace(/\D/g,'');
+        this.value = raw ? parseInt(raw,10).toLocaleString('ru-RU') : '';
+      });
+    }
+  });
+
+  /* ── Phone formatting (_tel fields → +998 XX XXX XX XX) ── */
+  function formatPhone(raw) {
+    /* Raqamlarni ajrat */
+    raw = raw.replace(/\D/g,'');
+    /* +998 bilan boshlasa — kesib tashla */
+    if (raw.startsWith('998')) raw = raw.slice(3);
+    /* Lokal 0/8 bilan boshlasa — kesib tashla */
+    if (raw.length > 0 && (raw[0] === '0' || raw[0] === '8')) raw = raw.slice(1);
+    raw = raw.slice(0, 9);
+    if (!raw) return '';
+    var r = '+998';
+    if (raw.length >= 1) r += ' ' + raw.slice(0, 2);
+    if (raw.length >= 3) r += ' ' + raw.slice(2, 5);
+    if (raw.length >= 6) r += ' ' + raw.slice(5, 7);
+    if (raw.length >= 8) r += ' ' + raw.slice(7, 9);
+    return r;
+  }
+
+  fields.forEach(function (el) {
+    var fname = el.dataset.field || '';
+    if (!fname.endsWith('_tel')) return;
+
+    /* Sinf va placeholder */
+    el.classList.add('phone-input');
+    el.placeholder = '+998 XX XXX XX XX';
+    el.setAttribute('inputmode', 'numeric');
+    el.setAttribute('maxlength', '17');
+
+    /* Faqat raqam */
+    el.addEventListener('keydown', function (e) {
+      var allowed = [8,9,13,27,37,38,39,40,46]; /* BS, Tab, Enter, Esc, Arrows, Del */
+      if (allowed.indexOf(e.keyCode) >= 0) return;
+      if ((e.ctrlKey || e.metaKey) && [65,67,86,88].indexOf(e.keyCode) >= 0) return;
+      if (!/^\d$/.test(e.key)) e.preventDefault();
+    });
+
+    el.addEventListener('input', function () {
+      var pos = this.selectionStart;
+      var oldLen = this.value.length;
+      this.value = formatPhone(this.value);
+      /* Kursorni oxiriga qo'y */
+      var newLen = this.value.length;
+      var newPos = pos + (newLen - oldLen);
+      if (newPos < 0) newPos = 0;
+      try { this.setSelectionRange(newPos, newPos); } catch(e) {}
+    });
+
+    /* Prefill formatini tuzat (agar tekis raqam saqlangan bo'lsa) */
+    if (el.value) el.value = formatPhone(el.value);
+  });
+
+  /* ── Field events ── */
+  fields.forEach(function (el) {
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+
+    el.addEventListener('focus', function () {
+      activeField = this.dataset.field;
+      document.querySelectorAll('.field-wrap').forEach(function (w) { w.classList.remove('active-wrap'); });
+      var wrap = this.closest('.field-wrap');
+      if (wrap) wrap.classList.add('active-wrap');
+      render();
+    });
+
+    el.addEventListener('blur', function () {
+      activeField = null;
+      document.querySelectorAll('.field-wrap').forEach(function (w) { w.classList.remove('active-wrap'); });
+      setTimeout(render, 60);
+    });
+  });
+
+  /* ── Form submit (DOCX/PDF buttons) ── */
+  if (mainForm) {
+    mainForm.addEventListener('submit', function (e) {
+      var empty = [];
+      fields.forEach(function (el) { if (!el.value.trim()) empty.push(el); });
+      if (empty.length > 0) {
+        e.preventDefault();
+        /* Switch to tab with first empty field */
+        var firstEmptyWrap = empty[0].closest('[id^="tab-panel-"]');
+        if (firstEmptyWrap) {
+          var tabKey = firstEmptyWrap.id.replace('tab-panel-','');
+          switchTab(tabKey);
+          setTimeout(function(){ empty[0].focus(); },120);
+        }
+        empty.forEach(function(el){
+          el.classList.add('!border-rose-400','!ring-2','!ring-rose-100');
+          el.addEventListener('input', function(){el.classList.remove('!border-rose-400','!ring-2','!ring-rose-100');},{once:true});
+        });
+        return;
+      }
+      sync();
+      document.getElementById('btn-docx').disabled = true;
+      document.getElementById('btn-pdf').disabled  = true;
+      var loadT = (activeLang === 'uz') ? '⏳ ...' : '⏳ ...';
+      document.getElementById('btn-docx-text').textContent = loadT;
+      document.getElementById('btn-pdf-text').textContent  = loadT;
+    });
+  }
+
+  /* ── Banner button ── */
+  if (bannerBtn) {
+    bannerBtn.addEventListener('click', function () { sync(); if (mainForm) mainForm.submit(); });
+  }
+
+  /* ── Init ── */
+
+  /* Tahrirlash rejimi: mavjud maydonlarni to'ldirish (render bir marta chaqiriladi) */
+  if (PREFILL && Object.keys(PREFILL).length > 0) {
+    fields.forEach(function(el) {
+      var fname = el.dataset.field;
+      var val = PREFILL[fname];
+      if (val !== undefined && val !== null && val !== '') {
+        el.value = val;
+      }
+    });
+  }
+
+  /* Til rejimini o'rnatish va render */
+  if (PREFILL_LANG === 'uz' || activeLang === 'uz') {
+    setLanguage('uz');
+  } else {
+    render();
+  }
+
+  /* ── Court selector ─────────────────────────────────────────── */
+  (function initCourtSelectors() {
+    var courtInputs = document.querySelectorAll('.court-input');
+    if (!courtInputs.length) return;
+
+    var COURTS_URL_UZ = '{% static "courts.json" %}';
+    var COURTS_URL_RU = '{% static "courts_ru.json" %}';
+    var allCourts  = [];   // string[]
+    var activeDd   = null;
+    var hoverIdx   = -1;
+
+    function loadCourts(lang, callback) {
+      /* courts_ru.json has {items:[{uz,ru}]}, courts.json has {items:[{id,text}]} */
+      var url = (lang === 'ru') ? COURTS_URL_RU : COURTS_URL_UZ;
+      fetch(url)
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          var seen = {};
+          var list = (data.items || []).map(function(c){
+            return (lang === 'ru') ? (c.ru || c.text || '').trim()
+                                   : (c.text || '').trim();
+          }).filter(function(t){
+            if (!t || seen[t]) return false;
+            seen[t] = true;
+            return true;
+          }).sort(function(a, b){ return a.localeCompare(b, lang === 'ru' ? 'ru' : 'uz'); });
+          callback(list);
+        })
+        .catch(function(err){ console.warn('Courts not loaded:', err); });
+    }
+
+    /* Initial load */
+    loadCourts(activeLang, function(list){ allCourts = list; });
+
+    /* Reload when language switches */
+    var origSetLang = window.setLanguage;
+    window.setLanguage = function(lang) {
+      origSetLang(lang);
+      loadCourts(lang, function(list){
+        allCourts = list;
+        /* Clear current court input value if language changed */
+        document.querySelectorAll('.court-input').forEach(function(inp){
+          inp.value = '';
+          inp.dispatchEvent(new Event('input', {bubbles:true}));
+        });
+      });
+    };
+
+    /* Shared helpers */
+    function closeDd(el) {
+      if (el) el.classList.add('hidden');
+      if (activeDd === el) activeDd = null;
+      hoverIdx = -1;
+    }
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function selectCourt(inp, courtText, dd) {
+      inp.value = courtText;
+      closeDd(dd);
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    /* Attach behaviour to each court input */
+    courtInputs.forEach(function(inp){
+          var dd    = document.getElementById('court-dd-' + inp.dataset.field);
+          var list  = dd && dd.querySelector('.court-dd-list');
+          var empty = dd && dd.querySelector('.court-dd-empty');
+          if (!dd || !list) return;
+
+          function openDd() {
+            if (activeDd && activeDd !== dd) closeDd(activeDd);
+            dd.classList.remove('hidden');
+            activeDd = dd;
+            hoverIdx = -1;
+          }
+
+          function renderList(query) {
+            var q = (query || '').toLowerCase().replace(/\s+/g,' ').trim();
+            var matches = q
+              ? allCourts.filter(function(t){
+                  return t.toLowerCase().indexOf(q) >= 0;
+                }).slice(0, 50)
+              : allCourts.slice(0, 50);
+
+            list.innerHTML = '';
+            hoverIdx = -1;
+
+            if (!matches.length) {
+              empty.classList.remove('hidden');
+              list.parentElement && list.parentElement.classList.add('hidden');
+              return;
+            }
+            empty.classList.add('hidden');
+
+            matches.forEach(function(courtText, i){
+              var li = document.createElement('li');
+              li.className = 'court-dd-item';
+              li.dataset.idx = i;
+
+              /* Highlight matching part */
+              if (q) {
+                var lo = courtText.toLowerCase();
+                var si = lo.indexOf(q);
+                if (si >= 0) {
+                  var before = courtText.slice(0, si);
+                  var match  = courtText.slice(si, si + q.length);
+                  var after  = courtText.slice(si + q.length);
+                  li.innerHTML = escHtml(before) + '<mark>' + escHtml(match) + '</mark>' + escHtml(after);
+                } else {
+                  li.textContent = courtText;
+                }
+              } else {
+                li.textContent = courtText;
+              }
+
+              li.addEventListener('mousedown', function(e){
+                e.preventDefault();
+                selectCourt(inp, courtText, dd);
+              });
+              li.addEventListener('mouseenter', function(){
+                setHover(list, parseInt(this.dataset.idx));
+              });
+              list.appendChild(li);
+            });
+            openDd();
+          }
+
+          function setHover(list, idx) {
+            var items = list.querySelectorAll('.court-dd-item');
+            items.forEach(function(el){ el.classList.remove('highlighted'); });
+            hoverIdx = idx;
+            if (hoverIdx >= 0 && hoverIdx < items.length) {
+              items[hoverIdx].classList.add('highlighted');
+              items[hoverIdx].scrollIntoView({ block: 'nearest' });
+            }
+          }
+
+          /* Input events */
+          inp.addEventListener('input', function(){
+            renderList(this.value);
+          });
+
+          inp.addEventListener('focus', function(){
+            renderList(this.value);
+          });
+
+          inp.addEventListener('blur', function(){
+            setTimeout(function(){ closeDd(dd); }, 150);
+          });
+
+          inp.addEventListener('keydown', function(e){
+            var items = list.querySelectorAll('.court-dd-item');
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              setHover(list, Math.min(hoverIdx + 1, items.length - 1));
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              setHover(list, Math.max(hoverIdx - 1, 0));
+            } else if (e.key === 'Enter') {
+              if (hoverIdx >= 0 && items[hoverIdx]) {
+                e.preventDefault();
+                var courtText = items[hoverIdx].textContent;
+                selectCourt(inp, courtText, dd);
+              }
+            } else if (e.key === 'Escape') {
+              closeDd(dd);
+            }
+          });
+        });
+
+    /* Close dropdown on outside click */
+    document.addEventListener('click', function(e){
+      if (activeDd && !e.target.closest('.court-wrap')) {
+        closeDd(activeDd);
+      }
+    });
+  })();
+
+  /* ── Mobile preview toggle ── */
+  window.toggleMobilePreview = function () {
+    var pp = document.getElementById('preview-panel');
+    if (!pp) return;
+    var isOpen = pp.classList.contains('mobile-visible');
+    if (isOpen) {
+      pp.classList.remove('mobile-visible');
+      document.body.style.overflow = '';
+    } else {
+      pp.classList.add('mobile-visible');
+      document.body.style.overflow = 'hidden';
+      render(); /* refresh preview before showing */
+      pp.scrollTop = 0;
+    }
+  };
+
+})();
+</script>
+
+{% else %}
+<!-- ══════════════════ HUJJAT TANLASH — FULL-WIDTH KATEGORIYALI ══════════════════ -->
+{% get_current_language as LANG %}
+
+<!-- Top bar -->
+<div class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-20">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h1 class="text-sm font-bold text-slate-900">
+        {% if LANG == 'uz' %}Hujjat yaratish{% else %}Создать документ{% endif %}
+      </h1>
+      <p class="text-xs text-slate-400">
+        {{ total_count }} {% if LANG == 'uz' %}ta shablon mavjud{% else %}шаблонов доступно{% endif %}
+      </p>
+    </div>
+    <!-- Search -->
+    <div class="w-full sm:flex-1 sm:max-w-md">
+      <input type="text" id="doc-search"
+             placeholder="{% if LANG == 'uz' %}🔍 Hujjat nomi...{% else %}🔍 Поиск документа...{% endif %}"
+             oninput="searchDocs(this.value)"
+             class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-700
+                    focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 bg-slate-50">
+    </div>
+  </div>
+</div>
+
+<div class="flex" id="select-layout" style="min-height: calc(100vh - 101px);">
+
+  <!-- ── LEFT: Kategoriya sidebar ────────────────────────── -->
+  <div class="flex-shrink-0 bg-white border-r border-slate-100 overflow-y-auto py-3" id="cat-sidebar"
+       style="width:210px; position:sticky; top:53px; height:calc(100vh - 53px);">
+
+    <button onclick="filterCat('all')" id="cat-btn-all"
+            class="cat-btn w-full text-left px-3 py-2.5 text-xs font-semibold transition-all
+                   border-l-2 border-blue-500 bg-blue-50 text-blue-700 mb-0.5">
+      <span class="flex items-center justify-between">
+        <span>📋 {% if LANG == 'uz' %}Barchasi{% else %}Все{% endif %}</span>
+        <span class="bg-blue-200 text-blue-700 rounded-full px-1.5 text-xs font-bold">{{ total_count }}</span>
+      </span>
+    </button>
+
+    {% for cat in categories %}
+    <button onclick="filterCat('{{ cat.key }}')" id="cat-btn-{{ cat.key }}"
+            class="cat-btn w-full text-left px-3 py-2.5 text-xs font-semibold transition-all
+                   border-l-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-800 mb-0.5">
+      <span class="flex items-center justify-between">
+        <span class="truncate pr-1">{{ cat.icon }} {% if LANG == 'uz' %}{{ cat.uz }}{% else %}{{ cat.ru }}{% endif %}</span>
+        <span class="cat-count-{{ cat.key }} bg-slate-100 text-slate-500 rounded-full px-1.5 text-xs font-bold flex-shrink-0">{{ cat.count }}</span>
+      </span>
+    </button>
+    {% endfor %}
+
+    <!-- AI card in sidebar -->
+    <div class="mx-3 mt-4 pt-4 border-t border-slate-100">
+      <a href="{% url 'document-create-ai' %}"
+         class="flex items-center gap-2 px-2 py-2.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50
+                border border-amber-200 hover:border-amber-400 hover:shadow-sm transition-all">
+        <span class="text-base">✨</span>
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-amber-800 leading-tight truncate">
+            {% if LANG == 'uz' %}AI Hujjat{% else %}ИИ Документ{% endif %}
+          </p>
+          <p class="text-xs text-amber-500 leading-tight">
+            {% if LANG == 'uz' %}Ixtiyoriy{% else %}Любой{% endif %}
+          </p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── RIGHT: Hujjat kartalar ──────────────────────────── -->
+  <div class="flex-1 overflow-y-auto px-6 py-5" id="docs-area">
+
+    <!-- Empty search state -->
+    <div id="search-empty" class="hidden text-center py-16 text-slate-400">
+      <div class="text-4xl mb-3">🔍</div>
+      <p class="text-sm font-medium">{% if LANG == 'uz' %}Hujjat topilmadi{% else %}Ничего не найдено{% endif %}</p>
+    </div>
+
+    {% for cat in categories %}
+    {% if cat.key != 'ai' %}
+    <div class="cat-section mb-7" id="section-{{ cat.key }}" data-cat="{{ cat.key }}">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+        <span class="text-xl">{{ cat.icon }}</span>
+        <h2 class="text-sm font-bold text-slate-800">
+          {% if LANG == 'uz' %}{{ cat.uz }}{% else %}{{ cat.ru }}{% endif %}
+        </h2>
+        <span class="text-xs bg-slate-100 text-slate-500 rounded-full px-2 py-0.5 font-medium vis-count-{{ cat.key }}">{{ cat.count }}</span>
+      </div>
+
+      <!-- Document grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2">
+        {% for t in cat.templates %}
+        <a href="{% url 'document-create-type' t.doc_type %}"
+           class="doc-card group flex flex-col gap-2 p-3 bg-white border border-slate-200 rounded-xl
+                  hover:border-blue-400 hover:shadow-md hover:-translate-y-0.5 transition-all"
+           data-name-ru="{{ t.name_ru }}" data-name-uz="{{ t.name_uz }}" data-cat="{{ cat.key }}">
+
+          <div class="flex items-start gap-2">
+            <div class="w-7 h-7 bg-slate-50 rounded-lg flex items-center justify-center flex-shrink-0
+                        group-hover:bg-blue-50 transition-colors">
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 transition-colors"
+                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <p class=" font-semibold text-slate-700 leading-tight group-hover:text-blue-700 transition-colors doc-name">
+              {% if LANG == 'uz' %}{{ t.name_uz }}{% else %}{{ t.name_ru }}{% endif %}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 mt-auto">
+            {% if t.template_content_ru %}
+            <span class="text-xs text-emerald-600 font-medium">⚡ {% if LANG == 'uz' %}Tezkor{% else %}Быстро{% endif %}</span>
+            {% else %}
+            <span class="text-xs text-blue-500 font-medium">🤖 AI</span>
+            {% endif %}
+            {% if t.required_fields %}
+            <span class="ml-auto text-xs text-slate-400">{{ t.required_fields|length }}
+              {% if LANG == 'uz' %}m{% else %}п{% endif %}
+            </span>
+            {% endif %}
+          </div>
+
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <!-- AI special banner at bottom -->
+    <div class="mt-6 mb-4">
+      <a href="{% url 'document-create-ai' %}"
+         class="flex items-center gap-4 p-5 rounded-2xl border-2 border-dashed border-amber-300
+                bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50
+                hover:border-amber-400 hover:shadow-lg transition-all group">
+        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-amber-200 transition-colors">
+          <span class="text-2xl">✨</span>
+        </div>
+        <div class="flex-1">
+          <p class="font-bold text-amber-900 text-sm">
+            {% if LANG == 'uz' %}AI — Ixtiyoriy hujjat{% else %}ИИ — Произвольный документ{% endif %}
+          </p>
+          <p class="text-xs text-amber-600 mt-0.5">
+            {% if LANG == 'uz' %}Kerakli hujjatni tasvirlab bering — AI yaratib beradi{% else %}Опишите нужный документ — ИИ сгенерирует его{% endif %}
+          </p>
+        </div>
+        <svg class="w-5 h-5 text-amber-400 group-hover:text-amber-600 transition-colors flex-shrink-0"
+             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+  </div><!-- /docs-area -->
+</div><!-- /flex -->
+
+<style>
+  .cat-btn.cat-active {
+    border-left-color: #3b82f6 !important;
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+  }
+  .cat-btn.cat-active .cat-badge { background: #bfdbfe; color: #1d4ed8; }
+  .doc-card { min-height: 80px; }
+
+  /* scrollIntoView da sticky navbar tagiga kirib ketmasligi uchun */
+  .cat-section { scroll-margin-top: 72px; }
+</style>
+
+<script>
+(function(){
+  var currentCat = 'all';
+
+  window.filterCat = function(key) {
+    currentCat = key;
+    /* Sidebar buttons */
+    document.querySelectorAll('.cat-btn').forEach(function(b){
+      b.classList.remove('cat-active','border-blue-500','bg-blue-50','text-blue-700');
+      b.classList.add('border-transparent','text-slate-600');
+    });
+    var btn = document.getElementById('cat-btn-' + key);
+    if (btn) {
+      btn.classList.add('cat-active','border-blue-500','bg-blue-50','text-blue-700');
+      btn.classList.remove('border-transparent','text-slate-600');
+    }
+    /* Show/hide sections */
+    document.querySelectorAll('.cat-section').forEach(function(s){
+      s.style.display = (key === 'all' || s.dataset.cat === key) ? '' : 'none';
+    });
+    /* Scroll to section */
+    if (key !== 'all') {
+      var sec = document.getElementById('section-' + key);
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.searchDocs = function(q) {
+    q = q.toLowerCase().trim();
+    var anyVisible = false;
+    /* Show/hide cards */
+    document.querySelectorAll('.doc-card').forEach(function(card){
+      var match = !q
+        || (card.dataset.nameRu||'').toLowerCase().includes(q)
+        || (card.dataset.nameUz||'').toLowerCase().includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) anyVisible = true;
+    });
+    /* Show/hide sections based on visible cards */
+    document.querySelectorAll('.cat-section').forEach(function(s){
+      var vis = Array.from(s.querySelectorAll('.doc-card')).some(function(c){ return c.style.display !== 'none'; });
+      s.style.display = vis ? '' : 'none';
+    });
+    /* Empty state */
+    var emp = document.getElementById('search-empty');
+    if (emp) emp.classList.toggle('hidden', anyVisible || !q);
+    /* Reset category filter on search */
+    if (q) {
+      document.querySelectorAll('.cat-btn').forEach(function(b){
+        b.classList.remove('cat-active','border-blue-500','bg-blue-50','text-blue-700');
+        b.classList.add('border-transparent','text-slate-600');
+      });
+    }
+  };
+
+  /* Keyboard shortcut: / to focus search */
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && e.target.tagName !== 'INPUT') {
+      e.preventDefault();
+      var s = document.getElementById('doc-search');
+      if (s) s.focus();
+    }
+  });
+})();
+</script>
+
+{% endif %}
+{% endblock %}

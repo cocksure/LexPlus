@@ -1,0 +1,1336 @@
+{
+  "items": [
+    {
+      "uz": "Romiton tumanlararo sudi",
+      "ru": "Romiton межрайонный суд"
+    },
+    {
+      "uz": "Sh.Rashidov tuman sudi",
+      "ru": "Sh.Rashidov районный суд"
+    },
+    {
+      "uz": "Shaxrisabz shahar sudi",
+      "ru": "Shaxrisabz городской суд"
+    },
+    {
+      "uz": "Shayxantoxur tuman sudi",
+      "ru": "Shayxantoxur районный суд"
+    },
+    {
+      "uz": "Taxiatosh shahar sudi",
+      "ru": "Taxiatosh городской суд"
+    },
+    {
+      "uz": "Uychi tuman sudi",
+      "ru": "Uychi районный суд"
+    },
+    {
+      "uz": "Xazorasp tuman sudi",
+      "ru": "Xazorasp районный суд"
+    },
+    {
+      "uz": "Xonobod shahar sudi",
+      "ru": "Xonobod городской суд"
+    },
+    {
+      "uz": "Yangiyer shahar sudi",
+      "ru": "Yangiyer городской суд"
+    },
+    {
+      "uz": "Zarafshon shahar sudi",
+      "ru": "Zarafshon городской суд"
+    },
+    {
+      "uz": "Zarafshon tumanlararo sudi",
+      "ru": "Zarafshon межрайонный суд"
+    },
+    {
+      "uz": "Oqoltin tumanlararo sudi",
+      "ru": "Акалтын межрайонный суд"
+    },
+    {
+      "uz": "Oqoltin tuman sudi",
+      "ru": "Акалтын районный суд"
+    },
+    {
+      "uz": "Oqdaryo tuman sudi",
+      "ru": "Акдарья районный суд"
+    },
+    {
+      "uz": "Oqqo‘rg‘on tuman sudi",
+      "ru": "Аккурган районный суд"
+    },
+    {
+      "uz": "Olot tuman sudi",
+      "ru": "Алат районный суд"
+    },
+    {
+      "uz": "Olmazor tuman sudi",
+      "ru": "Алмазар районный суд"
+    },
+    {
+      "uz": "Olmaliq shahar asudi",
+      "ru": "Алмалыкский городской суд"
+    },
+    {
+      "uz": "Oltiariq tuman sudi",
+      "ru": "Алтыарык районный суд"
+    },
+    {
+      "uz": "Oltinko‘l tuman sudi",
+      "ru": "Алтынкуль районный суд"
+    },
+    {
+      "uz": "Oltinsoy tuman sudi",
+      "ru": "Алтынсай районный суд"
+    },
+    {
+      "uz": "Amudaryo tuman sudi",
+      "ru": "Амударья районный суд"
+    },
+    {
+      "uz": "Angor tuman sudi",
+      "ru": "Ангор районный суд"
+    },
+    {
+      "uz": "Angren shahar sudi",
+      "ru": "Ангрен городской суд"
+    },
+    {
+      "uz": "Andijon shahar sudi",
+      "ru": "Андижан городской суд"
+    },
+    {
+      "uz": "Andijon tumanlararo maʼmuriy sudi",
+      "ru": "Андижан межрайонный административный суд"
+    },
+    {
+      "uz": "Andijon tumanlararo sudi",
+      "ru": "Андижан межрайонный суд"
+    },
+    {
+      "uz": "Andijon viloyati maʼmuriy sudi",
+      "ru": "Андижан областной административный суд"
+    },
+    {
+      "uz": "Andijon viloyati sudi",
+      "ru": "Андижан областной суд"
+    },
+    {
+      "uz": "Andijon viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Андижан областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Andijon tuman sudi",
+      "ru": "Андижан районный суд"
+    },
+    {
+      "uz": "Arnasoy tuman sudi",
+      "ru": "Арнасай районный суд"
+    },
+    {
+      "uz": "Asaka tumanlararo sudi",
+      "ru": "Асака межрайонный суд"
+    },
+    {
+      "uz": "Asaka tuman sudi",
+      "ru": "Асака районный суд"
+    },
+    {
+      "uz": "Ohangaron shahar sudi",
+      "ru": "Ахангаран городской суд"
+    },
+    {
+      "uz": "Ohangaron tumanlararo sudi",
+      "ru": "Ахангаран межрайонный суд"
+    },
+    {
+      "uz": "Ohangaron tuman sudi",
+      "ru": "Ахангаран районный суд"
+    },
+    {
+      "uz": "Bog‘ot tumanlararo sudi",
+      "ru": "Багат межрайонный суд"
+    },
+    {
+      "uz": "Bog‘ot tuman sudi",
+      "ru": "Багат районный суд"
+    },
+    {
+      "uz": "Boysun tuman sudi",
+      "ru": "Байсун районный суд"
+    },
+    {
+      "uz": "Baliqchi tuman sudi",
+      "ru": "Балыкчи районный суд"
+    },
+    {
+      "uz": "Baxmal tuman sudi",
+      "ru": "Бахмаль районный суд"
+    },
+    {
+      "uz": "Boyovut tumanlararo sudi",
+      "ru": "Баяут межрайонный суд"
+    },
+    {
+      "uz": "Boyovut tuman sudi",
+      "ru": "Баяут районный суд"
+    },
+    {
+      "uz": "Bekobod shahar sudi",
+      "ru": "Бекабад городской суд"
+    },
+    {
+      "uz": "Bekobod tumanlararo sudi",
+      "ru": "Бекабад межрайонный суд"
+    },
+    {
+      "uz": "Bekobod tuman sudi",
+      "ru": "Бекабад районный суд"
+    },
+    {
+      "uz": "Bektemir tuman sudi",
+      "ru": "Бектемир районный суд"
+    },
+    {
+      "uz": "Beshariq tuman sudi",
+      "ru": "Бешарык районный суд"
+    },
+    {
+      "uz": "Beruniy tumanlararo sudi",
+      "ru": "Бируни межрайонный суд"
+    },
+    {
+      "uz": "Beruniy tuman sudi",
+      "ru": "Бируни районный суд"
+    },
+    {
+      "uz": "Bog‘dod tuman sudi",
+      "ru": "Богдад районный суд"
+    },
+    {
+      "uz": "Bo‘z tumanlararo sudi",
+      "ru": "Боз межрайонный суд"
+    },
+    {
+      "uz": "Bo‘z tuman sudi",
+      "ru": "Боз районный суд"
+    },
+    {
+      "uz": "Buvayda tuman sudi",
+      "ru": "Бувайда районный суд"
+    },
+    {
+      "uz": "Bo‘ka tuman sudi",
+      "ru": "Бука районный суд"
+    },
+    {
+      "uz": "Buloqboshi tuman sudi",
+      "ru": "Булакбаши районный суд"
+    },
+    {
+      "uz": "Bulung‘ur tuman sudi",
+      "ru": "Булунгур районный суд"
+    },
+    {
+      "uz": "Bo‘stonliq tuman sudi",
+      "ru": "Бустанлык районный суд"
+    },
+    {
+      "uz": "Buxoro shahar sudi",
+      "ru": "Бухара городской суд"
+    },
+    {
+      "uz": "Buxoro tumanlararo maʼmuriy sudi",
+      "ru": "Бухара межрайонный административный суд"
+    },
+    {
+      "uz": "Buxoro tumanlararo sudi",
+      "ru": "Бухара межрайонный суд"
+    },
+    {
+      "uz": "Buxoro viloyati maʼmuriy sudi",
+      "ru": "Бухара областной административный суд"
+    },
+    {
+      "uz": "Buxoro viloyati sudi",
+      "ru": "Бухара областной суд"
+    },
+    {
+      "uz": "Buxoro viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Бухара областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Buxoro tuman sudi",
+      "ru": "Бухара районный суд"
+    },
+    {
+      "uz": "Vobkent tuman sudi",
+      "ru": "Вабкент районный суд"
+    },
+    {
+      "uz": "Yuqorichirchiq tumanlararo sudi",
+      "ru": "Верхнечирчикский межрайонный суд"
+    },
+    {
+      "uz": "Yuqori Chirchiq tuman sudi",
+      "ru": "Верхнечирчикский районный суд"
+    },
+    {
+      "uz": "Oliy sud",
+      "ru": "Верховный суд"
+    },
+    {
+      "uz": "G‘allaorol tumanlararo sudi",
+      "ru": "Галлаарал межрайонный суд"
+    },
+    {
+      "uz": "G‘allaorol tuman sudi",
+      "ru": "Галлаарал районный суд"
+    },
+    {
+      "uz": "G‘ijduvon tumanlararo sudi",
+      "ru": "Гиждуван межрайонный суд"
+    },
+    {
+      "uz": "G‘ijduvon tuman sudi",
+      "ru": "Гиждуван районный суд"
+    },
+    {
+      "uz": "G‘uzor tumanlararo sudi",
+      "ru": "Гузар межрайонный суд"
+    },
+    {
+      "uz": "G‘uzor tuman sudi",
+      "ru": "Гузар районный суд"
+    },
+    {
+      "uz": "Guliston shahar sudi",
+      "ru": "Гулистан городской суд"
+    },
+    {
+      "uz": "Guliston tumanlararo maʼmuriy sudi",
+      "ru": "Гулистан межрайонный административный суд"
+    },
+    {
+      "uz": "Guliston tumanlararo sudi",
+      "ru": "Гулистан межрайонный суд"
+    },
+    {
+      "uz": "Guliston tuman sudi",
+      "ru": "Гулистан районный суд"
+    },
+    {
+      "uz": "Gurlan tuman sudi",
+      "ru": "Гурлен районный суд"
+    },
+    {
+      "uz": "Dang‘ara tuman sudi",
+      "ru": "Дангара районный суд"
+    },
+    {
+      "uz": "Denov tumanlararo sudi",
+      "ru": "Денау межрайонный суд"
+    },
+    {
+      "uz": "Denov tuman sudi",
+      "ru": "Денау районный суд"
+    },
+    {
+      "uz": "Dehqonobod tuman sudi",
+      "ru": "Дехканабад районный суд"
+    },
+    {
+      "uz": "Jalaquduq tuman sudi",
+      "ru": "Джалакудук районный суд"
+    },
+    {
+      "uz": "Jomboy tumanlararo sudi",
+      "ru": "Джамбай межрайонный суд"
+    },
+    {
+      "uz": "Jomboy tuman sudi",
+      "ru": "Джамбай районный суд"
+    },
+    {
+      "uz": "Jarqo‘rg‘on tuman sudi",
+      "ru": "Джаркурган районный суд"
+    },
+    {
+      "uz": "Jizzax shahar sudi",
+      "ru": "Джизак городской суд"
+    },
+    {
+      "uz": "Jizzax tumanlararo maʼmuriy sudi",
+      "ru": "Джизак межрайонный административный суд"
+    },
+    {
+      "uz": "Jizzax tumanlararo sudi",
+      "ru": "Джизак межрайонный суд"
+    },
+    {
+      "uz": "Jizzax viloyati maʼmuriy sudi",
+      "ru": "Джизак областной административный суд"
+    },
+    {
+      "uz": "Jizzax viloyati sudi",
+      "ru": "Джизак областной суд"
+    },
+    {
+      "uz": "Jizzax viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Джизак областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Do‘stlik tumanlararo sudi",
+      "ru": "Дустлик межрайонный суд"
+    },
+    {
+      "uz": "Do‘stlik tuman sudi",
+      "ru": "Дустлик районный суд"
+    },
+    {
+      "uz": "Jondor tuman sudi",
+      "ru": "Жондор районный суд"
+    },
+    {
+      "uz": "Zangiota tumanlararo sudi",
+      "ru": "Зангиата межрайонный суд"
+    },
+    {
+      "uz": "Zangiota tuman sudi",
+      "ru": "Зангиата районный суд"
+    },
+    {
+      "uz": "Zarbdor tumanlararo sudi",
+      "ru": "Зарбдар межрайонный суд"
+    },
+    {
+      "uz": "Zarbdor tuman sudi",
+      "ru": "Зарбдар районный суд"
+    },
+    {
+      "uz": "Zafarobod tuman sudi",
+      "ru": "Зафарабод районный суд"
+    },
+    {
+      "uz": "Zomin tumanlararo sudi",
+      "ru": "Зомин межрайонный суд"
+    },
+    {
+      "uz": "Zomin tuman sudi",
+      "ru": "Зомин районный суд"
+    },
+    {
+      "uz": "Izboskan tumanlararo sudi",
+      "ru": "Избоскан межрайонный суд"
+    },
+    {
+      "uz": "Izboskan tuman sudi",
+      "ru": "Избоскан районный суд"
+    },
+    {
+      "uz": "Ishtixon tumanlararo sudi",
+      "ru": "Иштихан межрайонный суд"
+    },
+    {
+      "uz": "Ishtixon tuman sudi",
+      "ru": "Иштихан районный суд"
+    },
+    {
+      "uz": "Kogon shahar sudi",
+      "ru": "Каган городской суд"
+    },
+    {
+      "uz": "Kogon tumanlararo sudi",
+      "ru": "Каган межрайонный суд"
+    },
+    {
+      "uz": "Kogon tuman sudi",
+      "ru": "Каган районный суд"
+    },
+    {
+      "uz": "Qamashi tuman sudi",
+      "ru": "Камаши районный суд"
+    },
+    {
+      "uz": "Qonliko‘l tuman sudi",
+      "ru": "Канликуль районный суд"
+    },
+    {
+      "uz": "Qorao‘zak tuman sudi",
+      "ru": "Кара-Узяк районный суд"
+    },
+    {
+      "uz": "Qorovulbozor tuman sudi",
+      "ru": "Каравулбазар районный суд"
+    },
+    {
+      "uz": "Qoraqalpog‘iston Respublikasi maʼmuriy sudi",
+      "ru": "Каракалпакстан административный суд Республики"
+    },
+    {
+      "uz": "Qoraqalpog‘iston Respublikasi sudi",
+      "ru": "Каракалпакстан суд Республики Каракалпакстан"
+    },
+    {
+      "uz": "Qoraqalpog‘iston Respublikasi umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Каракалпакстан суд Республики — колл. по эконом. делам"
+    },
+    {
+      "uz": "Qorako‘l tumanlararo sudi",
+      "ru": "Каракуль межрайонный суд"
+    },
+    {
+      "uz": "Qorako‘l tuman sudi",
+      "ru": "Каракуль районный суд"
+    },
+    {
+      "uz": "Karmana tumanlararo sudi",
+      "ru": "Кармана межрайонный суд"
+    },
+    {
+      "uz": "Karmana tuman sudi",
+      "ru": "Кармана районный суд"
+    },
+    {
+      "uz": "Qarshi shahar sudi",
+      "ru": "Карши городской суд"
+    },
+    {
+      "uz": "Qarshi tumanlararo maʼmuriy sudi",
+      "ru": "Карши межрайонный административный суд"
+    },
+    {
+      "uz": "Qarshi tumanlararo sudi",
+      "ru": "Карши межрайонный суд"
+    },
+    {
+      "uz": "Qarshi tuman sudi",
+      "ru": "Карши районный суд"
+    },
+    {
+      "uz": "Kosonsoy tuman sudi",
+      "ru": "Касансай районный суд"
+    },
+    {
+      "uz": "Kasbi tumanlararo sudi",
+      "ru": "Касби межрайонный суд"
+    },
+    {
+      "uz": "Kasbi tuman sudi",
+      "ru": "Касби районный суд"
+    },
+    {
+      "uz": "Kasbi tumani sudi",
+      "ru": "Касби районный суд"
+    },
+    {
+      "uz": "Kattaqo‘rg‘on shahar sudi",
+      "ru": "Каттакурган городской суд"
+    },
+    {
+      "uz": "Kattako‘rg‘on tumanlararo sudi",
+      "ru": "Каттакурган межрайонный суд"
+    },
+    {
+      "uz": "Kattaqo‘rg‘on tuman sudi",
+      "ru": "Каттакурган районный суд"
+    },
+    {
+      "uz": "Qashqadaryo viloyati maʼmuriy sudi",
+      "ru": "Кашкадарья областной административный суд"
+    },
+    {
+      "uz": "Qashqadaryo viloyati sudi",
+      "ru": "Кашкадарья областной суд"
+    },
+    {
+      "uz": "Qashqadaryo viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Кашкадарья областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Kegeyli tuman sudi",
+      "ru": "Кегейли районный суд"
+    },
+    {
+      "uz": "Qibray tuman sudi",
+      "ru": "Кибрай районный суд"
+    },
+    {
+      "uz": "Qiziriq tuman sudi",
+      "ru": "Кизирик районный суд"
+    },
+    {
+      "uz": "Kitob tuman sudi",
+      "ru": "Китаб районный суд"
+    },
+    {
+      "uz": "Qo‘qon shahar sudi",
+      "ru": "Коканд городской суд"
+    },
+    {
+      "uz": "Qo‘qon tumanlararo sudi",
+      "ru": "Коканд межрайонный суд"
+    },
+    {
+      "uz": "Konimex tuman sudi",
+      "ru": "Конимех районный суд"
+    },
+    {
+      "uz": "Koson tumanlararo sudi",
+      "ru": "Косон межрайонный суд"
+    },
+    {
+      "uz": "Koson tuman sudi",
+      "ru": "Косон районный суд"
+    },
+    {
+      "uz": "Quva tuman sudi",
+      "ru": "Кува районный суд"
+    },
+    {
+      "uz": "Quvasoy shahar sudi",
+      "ru": "Кувасай городской суд"
+    },
+    {
+      "uz": "Qumqo‘rg‘on tumanlararo sudi",
+      "ru": "Кумкурган межрайонный суд"
+    },
+    {
+      "uz": "Qumqo‘rg‘on tuman sudi",
+      "ru": "Кумкурган районный суд"
+    },
+    {
+      "uz": "Qo‘ng‘irot tumanlararo sudi",
+      "ru": "Кунград межрайонный суд"
+    },
+    {
+      "uz": "Qo‘ng‘irot tuman sudi",
+      "ru": "Кунград районный суд"
+    },
+    {
+      "uz": "Qo‘rg‘ontepa tumanlararo sudi",
+      "ru": "Кургантепа межрайонный суд"
+    },
+    {
+      "uz": "Qo‘rg‘ontepa tuman sudi",
+      "ru": "Кургантепа районный суд"
+    },
+    {
+      "uz": "Qo‘shko‘pir tuman sudi",
+      "ru": "Кушкупыр районный суд"
+    },
+    {
+      "uz": "Qo‘shrabod tuman sudi",
+      "ru": "Кушрабад районный суд"
+    },
+    {
+      "uz": "Qo‘shtepa tuman sudi",
+      "ru": "Куштепа районный суд"
+    },
+    {
+      "uz": "Qiziltepa tuman sudi",
+      "ru": "Кызылтепа районный суд"
+    },
+    {
+      "uz": "Marg‘ilon shahar sudi",
+      "ru": "Маргилан городской суд"
+    },
+    {
+      "uz": "Marg‘ilon tumanlararo sudi",
+      "ru": "Маргилан межрайонный суд"
+    },
+    {
+      "uz": "Marhamat tuman sudi",
+      "ru": "Мархамат районный суд"
+    },
+    {
+      "uz": "Mingbuloq tuman sudi",
+      "ru": "Мингбулак районный суд"
+    },
+    {
+      "uz": "Mirobod tumanlararo sudi",
+      "ru": "Мирабад межрайонный суд"
+    },
+    {
+      "uz": "Mirobod tuman sudi",
+      "ru": "Мирабад районный суд"
+    },
+    {
+      "uz": "Mirzaobod tuman sudi",
+      "ru": "Мирзаабад районный суд"
+    },
+    {
+      "uz": "Mirzacho‘l tuman sudi",
+      "ru": "Мирзачуль районный суд"
+    },
+    {
+      "uz": "Mirzo-Ulug‘bek tumanlararo sudi",
+      "ru": "Мирзо Улугбек межрайонный суд"
+    },
+    {
+      "uz": "Mirzo Ulug‘bek tuman sudi",
+      "ru": "Мирзо Улугбек районный суд"
+    },
+    {
+      "uz": "Mirishkor tuman sudi",
+      "ru": "Миришкор районный суд"
+    },
+    {
+      "uz": "Muborak tuman sudi",
+      "ru": "Мубарек районный суд"
+    },
+    {
+      "uz": "Muzrabot tuman sudi",
+      "ru": "Музрабат районный суд"
+    },
+    {
+      "uz": "Mo‘ynoq tuman sudi",
+      "ru": "Муйнак районный суд"
+    },
+    {
+      "uz": "Navbahor tumanlararo sudi",
+      "ru": "Навбахор межрайонный суд"
+    },
+    {
+      "uz": "Navbahor tuman sudi",
+      "ru": "Навбахор районный суд"
+    },
+    {
+      "uz": "Navoiy shahar sudi",
+      "ru": "Навои городской суд"
+    },
+    {
+      "uz": "Navoiy tumanlararo maʼmuriy sudi",
+      "ru": "Навои межрайонный административный суд"
+    },
+    {
+      "uz": "Navoiy viloyati maʼmuriy sudi",
+      "ru": "Навои областной административный суд"
+    },
+    {
+      "uz": "Navoiy viloyati sudi",
+      "ru": "Навои областной суд"
+    },
+    {
+      "uz": "Navoiy viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Навои областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Namangan shahar sudi",
+      "ru": "Наманган городской суд"
+    },
+    {
+      "uz": "Namangan tumanlararo maʼmuriy sudi",
+      "ru": "Наманган межрайонный административный суд"
+    },
+    {
+      "uz": "Namangan tumanlararo sudi",
+      "ru": "Наманган межрайонный суд"
+    },
+    {
+      "uz": "Namangan viloyati maʼmuriy sudi",
+      "ru": "Наманган областной административный суд"
+    },
+    {
+      "uz": "Namangan viloyati sudi",
+      "ru": "Наманган областной суд"
+    },
+    {
+      "uz": "Namangan viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Наманган областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Namangan tuman sudi",
+      "ru": "Наманган районный суд"
+    },
+    {
+      "uz": "Narpay tuman sudi",
+      "ru": "Нарпай районный суд"
+    },
+    {
+      "uz": "Norin tuman sudi",
+      "ru": "Нарын районный суд"
+    },
+    {
+      "uz": "Quyichirchiq tumanlararo sudi",
+      "ru": "Нижнечирчикский межрайонный суд"
+    },
+    {
+      "uz": "Quyi Chirchiq tuman sudi",
+      "ru": "Нижнечирчикский районный суд"
+    },
+    {
+      "uz": "Nishon tuman sudi",
+      "ru": "Нишан районный суд"
+    },
+    {
+      "uz": "Nukus shahar sudi",
+      "ru": "Нукус городской суд"
+    },
+    {
+      "uz": "Nukus tumanlararo maʼmuriy sudi",
+      "ru": "Нукус межрайонный административный суд"
+    },
+    {
+      "uz": "Nukus tumanlararo sudi",
+      "ru": "Нукус межрайонный суд"
+    },
+    {
+      "uz": "Nukus tuman sudi",
+      "ru": "Нукус районный суд"
+    },
+    {
+      "uz": "Nurobod tuman sudi",
+      "ru": "Нурабад районный суд"
+    },
+    {
+      "uz": "Nurobod tumani sudi",
+      "ru": "Нурабад районный суд"
+    },
+    {
+      "uz": "Nurota tuman sudi",
+      "ru": "Нурата районный суд"
+    },
+    {
+      "uz": "Nurafshon shahar sudi",
+      "ru": "Нурафшан городской суд"
+    },
+    {
+      "uz": "Nurafshon tumanlararo maʼmuriy sudi",
+      "ru": "Нурафшан межрайонный административный суд"
+    },
+    {
+      "uz": "O‘zbekiston tumanlararo sudi",
+      "ru": "О'zbekiston межрайонный суд"
+    },
+    {
+      "uz": "O‘zbekiston tuman sudi",
+      "ru": "О'zbekiston районный суд"
+    },
+    {
+      "uz": "Payariq tumanlararo sudi",
+      "ru": "Пайарик межрайонный суд"
+    },
+    {
+      "uz": "Payariq tumani sudi",
+      "ru": "Пайарик районный суд"
+    },
+    {
+      "uz": "Payariq tuman sudi",
+      "ru": "Пайарик районный суд"
+    },
+    {
+      "uz": "Parkent tuman sudi",
+      "ru": "Паркент районный суд"
+    },
+    {
+      "uz": "Pastdarg‘om tumanlararo sudi",
+      "ru": "Пастдаргом межрайонный суд"
+    },
+    {
+      "uz": "Pastdarg‘om tuman sudi",
+      "ru": "Пастдаргом районный суд"
+    },
+    {
+      "uz": "Paxtaobod tuman sudi",
+      "ru": "Пахтаабад районный суд"
+    },
+    {
+      "uz": "Paxtakor tuman sudi",
+      "ru": "Пахтакор районный суд"
+    },
+    {
+      "uz": "Paxtachi tuman sudi",
+      "ru": "Пахтачи районный суд"
+    },
+    {
+      "uz": "Peshku tumanlararo sudi",
+      "ru": "Пешку межрайонный суд"
+    },
+    {
+      "uz": "Peshku tuman sudi",
+      "ru": "Пешку районный суд"
+    },
+    {
+      "uz": "Pop tuman sudi",
+      "ru": "Поп районный суд"
+    },
+    {
+      "uz": "Piskent tuman sudi",
+      "ru": "Пскент районный суд"
+    },
+    {
+      "uz": "Rishton tumanlararo sudi",
+      "ru": "Риштан межрайонный суд"
+    },
+    {
+      "uz": "Rishton tuman sudi",
+      "ru": "Риштан районный суд"
+    },
+    {
+      "uz": "Romitan tuman sudi",
+      "ru": "Ромитан районный суд"
+    },
+    {
+      "uz": "Sayxunobod tuman sudi",
+      "ru": "Сайхунабад районный суд"
+    },
+    {
+      "uz": "Samarqand shahar sudi",
+      "ru": "Самарканд городской суд"
+    },
+    {
+      "uz": "Samarqand tumanlararo maʼmuriy sudi",
+      "ru": "Самарканд межрайонный административный суд"
+    },
+    {
+      "uz": "Samarqand viloyati maʼmuriy sudi",
+      "ru": "Самарканд областной административный суд"
+    },
+    {
+      "uz": "Samarqand viloyati sudi",
+      "ru": "Самарканд областной суд"
+    },
+    {
+      "uz": "Samarqand viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Самарканд областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Samarqand tuman sudi",
+      "ru": "Самарканд районный суд"
+    },
+    {
+      "uz": "Sardoba tuman sudi",
+      "ru": "Сардоба районный суд"
+    },
+    {
+      "uz": "Sariosiyo tumanlararo sudi",
+      "ru": "Сариасия межрайонный суд"
+    },
+    {
+      "uz": "Sariosiyo tuman sudi",
+      "ru": "Сариасия районный суд"
+    },
+    {
+      "uz": "Sergeli tuman sudi",
+      "ru": "Сергели районный суд"
+    },
+    {
+      "uz": "So‘x tuman sudi",
+      "ru": "Сох районный суд"
+    },
+    {
+      "uz": "O‘rtachirchiq tumanlararo sudi",
+      "ru": "Среднечирчикский межрайонный суд"
+    },
+    {
+      "uz": "O‘rta Chirchiq tuman sudi",
+      "ru": "Среднечирчикский районный суд"
+    },
+    {
+      "uz": "Surxondaryo viloyati maʼmuriy sudi",
+      "ru": "Сурхандарья областной административный суд"
+    },
+    {
+      "uz": "Surxondaryo viloyati sudi",
+      "ru": "Сурхандарья областной суд"
+    },
+    {
+      "uz": "Surxondaryo viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Сурхандарья областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Sirdaryo tumanlararo sudi",
+      "ru": "Сырдарья межрайонный суд"
+    },
+    {
+      "uz": "Sirdaryo viloyati maʼmuriy sudi",
+      "ru": "Сырдарья областной административный суд"
+    },
+    {
+      "uz": "Sirdaryo viloyati sudi",
+      "ru": "Сырдарья областной суд"
+    },
+    {
+      "uz": "Sirdaryo viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Сырдарья областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Sirdaryo tuman sudi",
+      "ru": "Сырдарья районный суд"
+    },
+    {
+      "uz": "Tayloq tumanlararo sudi",
+      "ru": "Тайляк межрайонный суд"
+    },
+    {
+      "uz": "Toyloq tuman sudi",
+      "ru": "Тайляк районный суд"
+    },
+    {
+      "uz": "Tomdi tuman sudi",
+      "ru": "Тамды районный суд"
+    },
+    {
+      "uz": "Taxtako‘pir tuman sudi",
+      "ru": "Тахиаташ районный суд"
+    },
+    {
+      "uz": "To‘rtko‘l tuman sudi",
+      "ru": "Тахиаташ районный суд"
+    },
+    {
+      "uz": "Toshkent shahar umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Ташкент городской суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Toshkent tumanlararo maʼmuriy sudi",
+      "ru": "Ташкент межрайонный административный суд"
+    },
+    {
+      "uz": "Toshkent tumanlararo sudi",
+      "ru": "Ташкент межрайонный суд"
+    },
+    {
+      "uz": "Toshkent viloyati maʼmuriy sudi",
+      "ru": "Ташкент областной административный суд"
+    },
+    {
+      "uz": "Toshkent viloyati sudi",
+      "ru": "Ташкент областной суд"
+    },
+    {
+      "uz": "Toshkent viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Ташкент областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Toshkent tuman sudi",
+      "ru": "Ташкент районный суд"
+    },
+    {
+      "uz": "Toshkent shahar maʼmuriy sudi",
+      "ru": "Ташкентский городской административный суд"
+    },
+    {
+      "uz": "Toshkent shahar sudi",
+      "ru": "Ташкентский городской суд"
+    },
+    {
+      "uz": "Toshloq tuman sudi",
+      "ru": "Ташлак районный суд"
+    },
+    {
+      "uz": "Termiz shahar sudi",
+      "ru": "Термез городской суд"
+    },
+    {
+      "uz": "Termiz tumanlararo maʼmuriy sudi",
+      "ru": "Термез межрайонный административный суд"
+    },
+    {
+      "uz": "Termiz tumanlararo sudi",
+      "ru": "Термез межрайонный суд"
+    },
+    {
+      "uz": "Termiz tuman sudi",
+      "ru": "Термез районный суд"
+    },
+    {
+      "uz": "To‘raqo‘rg‘on tuman sudi",
+      "ru": "Туракурган районный суд"
+    },
+    {
+      "uz": "Uzun tuman sudi",
+      "ru": "Узун районный суд"
+    },
+    {
+      "uz": "Ulug‘nor tuman sudi",
+      "ru": "Улугнор районный суд"
+    },
+    {
+      "uz": "Urganch shahar sudi",
+      "ru": "Ургенч городской суд"
+    },
+    {
+      "uz": "Urganch tumanlararo maʼmuriy sudi",
+      "ru": "Ургенч межрайонный административный суд"
+    },
+    {
+      "uz": "Urganch tumanlararo sudi",
+      "ru": "Ургенч межрайонный суд"
+    },
+    {
+      "uz": "Urganch tuman sudi",
+      "ru": "Ургенч районный суд"
+    },
+    {
+      "uz": "Urgut tuman sudi",
+      "ru": "Ургут районный суд"
+    },
+    {
+      "uz": "Uchquduq tuman sudi",
+      "ru": "Учкудук районный суд"
+    },
+    {
+      "uz": "Uchquduq tumani sudi",
+      "ru": "Учкудук районный суд"
+    },
+    {
+      "uz": "Uchko‘prik tuman sudi",
+      "ru": "Учкуприк районный суд"
+    },
+    {
+      "uz": "Uchqo‘rg‘on tumanlararo sudi",
+      "ru": "Учкурган межрайонный суд"
+    },
+    {
+      "uz": "Uchqo‘rg‘on tuman sudi",
+      "ru": "Учкурган районный суд"
+    },
+    {
+      "uz": "Uchtepa tumanlararo sudi",
+      "ru": "Учтепа межрайонный суд"
+    },
+    {
+      "uz": "Uchtepa tuman sudi",
+      "ru": "Учтепа районный суд"
+    },
+    {
+      "uz": "Forish tuman sudi",
+      "ru": "Фариш районный суд"
+    },
+    {
+      "uz": "Forish tumani sudi",
+      "ru": "Фариш районный суд"
+    },
+    {
+      "uz": "Farg‘ona shahar sudi",
+      "ru": "Фергана городской суд"
+    },
+    {
+      "uz": "Farg‘ona tumanlararo maʼmuriy sudi",
+      "ru": "Фергана межрайонный административный суд"
+    },
+    {
+      "uz": "Farg‘ona tumanlararo sudi",
+      "ru": "Фергана межрайонный суд"
+    },
+    {
+      "uz": "Farg‘ona viloyati maʼmuriy sudi",
+      "ru": "Фергана областной административный суд"
+    },
+    {
+      "uz": "Farg‘ona viloyati sudi",
+      "ru": "Фергана областной суд"
+    },
+    {
+      "uz": "Farg‘ona viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Фергана областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Farg‘ona tuman sudi",
+      "ru": "Фергана районный суд"
+    },
+    {
+      "uz": "Furqat tuman sudi",
+      "ru": "Фуркат районный суд"
+    },
+    {
+      "uz": "Xovos tuman sudi",
+      "ru": "Хавает районный суд"
+    },
+    {
+      "uz": "Xatirchi tuman sudi",
+      "ru": "Хатырчи районный суд"
+    },
+    {
+      "uz": "Xiva shahar sudi",
+      "ru": "Хива городской суд"
+    },
+    {
+      "uz": "Xiva tuman sudi",
+      "ru": "Хива районный суд"
+    },
+    {
+      "uz": "Xo‘jaobod tumanlararo sudi",
+      "ru": "Ходжаабад межрайонный суд"
+    },
+    {
+      "uz": "Xo‘jaobod tuman sudi",
+      "ru": "Ходжаабад районный суд"
+    },
+    {
+      "uz": "Xo‘jayli tuman sudi",
+      "ru": "Ходжейли районный суд"
+    },
+    {
+      "uz": "Xonqa tuman sudi",
+      "ru": "Хонка районный суд"
+    },
+    {
+      "uz": "Xorazm viloyati maʼmuriy sudi",
+      "ru": "Хорезм областной административный суд"
+    },
+    {
+      "uz": "Xorazm viloyati sudi",
+      "ru": "Хорезм областной суд"
+    },
+    {
+      "uz": "Xorazm viloyat umumyurisdiksiya sudi iqtisodiy ishlar bo‘yicha sudlov hayʼati",
+      "ru": "Хорезм областной суд — колл. по эконом. делам"
+    },
+    {
+      "uz": "Chilonzor tuman sudi",
+      "ru": "Чиланзар районный суд"
+    },
+    {
+      "uz": "Chimboy tumanlararo sudi",
+      "ru": "Чимбай межрайонный суд"
+    },
+    {
+      "uz": "Chimboy tuman sudi",
+      "ru": "Чимбай районный суд"
+    },
+    {
+      "uz": "Chinoz tuman sudi",
+      "ru": "Чиназ районный суд"
+    },
+    {
+      "uz": "Chiroqchi tumanlararo sudi",
+      "ru": "Чирокчи межрайонный суд"
+    },
+    {
+      "uz": "Chiroqchi tuman sudi",
+      "ru": "Чирокчи районный суд"
+    },
+    {
+      "uz": "Chirchiq shahar sudi",
+      "ru": "Чирчик городской суд"
+    },
+    {
+      "uz": "Chirchiq tumanlararo sudi",
+      "ru": "Чирчик межрайонный суд"
+    },
+    {
+      "uz": "Chortoq tuman sudi",
+      "ru": "Чортак районный суд"
+    },
+    {
+      "uz": "Chust tumanlararo sudi",
+      "ru": "Чует межрайонный суд"
+    },
+    {
+      "uz": "Chust tuman sudi",
+      "ru": "Чует районный суд"
+    },
+    {
+      "uz": "Shovot tumanlararo sudi",
+      "ru": "Шават межрайонный суд"
+    },
+    {
+      "uz": "Shovot tuman sudi",
+      "ru": "Шават районный суд"
+    },
+    {
+      "uz": "Shayxontohur tumanlararo sudi",
+      "ru": "Шайхантахур межрайонный суд"
+    },
+    {
+      "uz": "Shofirkon tuman sudi",
+      "ru": "Шафиркан районный суд"
+    },
+    {
+      "uz": "Shahrisabz tumanlararo sudi",
+      "ru": "Шахрисабз межрайонный суд"
+    },
+    {
+      "uz": "Shahrisabz tuman sudi",
+      "ru": "Шахрисабз районный суд"
+    },
+    {
+      "uz": "Shahrixon tuman sudi",
+      "ru": "Шахрихан районный суд"
+    },
+    {
+      "uz": "Sherobod tumanlararo sudi",
+      "ru": "Шерабад межрайонный суд"
+    },
+    {
+      "uz": "Sherobod tuman sudi",
+      "ru": "Шерабад районный суд"
+    },
+    {
+      "uz": "Shirin shahar sudi",
+      "ru": "Ширин городской суд"
+    },
+    {
+      "uz": "Shumanay tuman sudi",
+      "ru": "Шуманай районный суд"
+    },
+    {
+      "uz": "Sho‘rchi tuman sudi",
+      "ru": "Шурчи районный суд"
+    },
+    {
+      "uz": "Ellikqalʼa tuman sudi",
+      "ru": "Элликкала районный суд"
+    },
+    {
+      "uz": "Yunusobod tuman sudi",
+      "ru": "Юнусабад районный суд"
+    },
+    {
+      "uz": "Yozyovon tuman sudi",
+      "ru": "Язяван районный суд"
+    },
+    {
+      "uz": "Yakkabog‘ tumanlararo sudi",
+      "ru": "Яккабаг межрайонный суд"
+    },
+    {
+      "uz": "Yakkabog‘ tuman sudi",
+      "ru": "Яккабаг районный суд"
+    },
+    {
+      "uz": "Yakkasaroy tumanlararo sudi",
+      "ru": "Яккасарай межрайонный суд"
+    },
+    {
+      "uz": "Yakkasaroy tuman sudi",
+      "ru": "Яккасарай районный суд"
+    },
+    {
+      "uz": "Yangiobod tuman sudi",
+      "ru": "Янгиабад районный суд"
+    },
+    {
+      "uz": "Yangiariq tuman sudi",
+      "ru": "Янгиарык районный суд"
+    },
+    {
+      "uz": "Yangibozor tuman sudi",
+      "ru": "Янгибазар районный суд"
+    },
+    {
+      "uz": "Yangiqo‘rg‘on tumanlararo sudi",
+      "ru": "Янгикурган межрайонный суд"
+    },
+    {
+      "uz": "Yangiqo‘rg‘on tuman sudi",
+      "ru": "Янгикурган районный суд"
+    },
+    {
+      "uz": "Yangiyo‘l shahar sudi",
+      "ru": "Янгиюль городской суд"
+    },
+    {
+      "uz": "Yangiyo‘l tuman sudi",
+      "ru": "Янгиюль районный суд"
+    },
+    {
+      "uz": "Yashnobod tuman sudi",
+      "ru": "Яшнабад районный суд"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ document.template.name_ru }} — LexPlus{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <a href="{% url 'document-list' %}" class="text-indigo-600 hover:text-indigo-700 text-sm flex items-center gap-1 w-fit">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      {% trans "Назад к документам" %}
+    </a>
+  </div>
+
+  <!-- Document header card -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+    <div class="flex items-start gap-4">
+      <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+        <svg class="w-7 h-7 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h1 class="text-xl font-bold text-slate-900">{{ document.template.name_ru }}</h1>
+        {% if document.template.description_ru %}
+        <p class="text-sm text-slate-500 mt-1">{{ document.template.description_ru }}</p>
+        {% endif %}
+        <div class="flex flex-wrap items-center gap-3 mt-3 text-xs text-slate-400">
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            {{ document.created_at|date:"d.m.Y H:i" }}
+          </span>
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            {% blocktrans with count=document.download_count %}Скачано: {{ count }}{% endblocktrans %}
+          </span>
+          <span class="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded-full font-medium uppercase tracking-wide">
+            {{ document.language }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download buttons -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+    <h2 class="text-sm font-semibold text-slate-700 mb-4 uppercase tracking-wide">{% trans "Скачать документ" %}</h2>
+    <div class="grid sm:grid-cols-2 gap-3">
+
+      <!-- Russian -->
+      <div>
+        <p class="text-xs font-medium text-slate-400 mb-2 uppercase tracking-wide">{% trans "На русском" %}</p>
+        <div class="flex gap-2">
+          {% if document.file_docx_ru %}
+          <a href="{% url 'document-download' document.pk 'docx' 'ru' %}"
+             class="flex-1 flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium text-sm px-4 py-2.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            DOCX
+          </a>
+          {% else %}
+          <span class="flex-1 flex items-center justify-center gap-2 bg-slate-50 text-slate-300 text-sm px-4 py-2.5 rounded-xl cursor-not-allowed">
+            DOCX
+          </span>
+          {% endif %}
+
+          {% if document.file_pdf_ru %}
+          <a href="{% url 'document-download' document.pk 'pdf' 'ru' %}"
+             class="flex-1 flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 font-medium text-sm px-4 py-2.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            PDF
+          </a>
+          {% else %}
+          <span class="flex-1 flex items-center justify-center gap-2 bg-slate-50 text-slate-300 text-sm px-4 py-2.5 rounded-xl cursor-not-allowed">
+            PDF
+          </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Uzbek -->
+      <div>
+        <p class="text-xs font-medium text-slate-400 mb-2 uppercase tracking-wide">{% trans "На узбекском" %}</p>
+        <div class="flex gap-2">
+          {% if document.file_docx_uz %}
+          <a href="{% url 'document-download' document.pk 'docx' 'uz' %}"
+             class="flex-1 flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium text-sm px-4 py-2.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            DOCX
+          </a>
+          {% else %}
+          <span class="flex-1 flex items-center justify-center gap-2 bg-slate-50 text-slate-300 text-sm px-4 py-2.5 rounded-xl cursor-not-allowed">
+            DOCX
+          </span>
+          {% endif %}
+
+          {% if document.file_pdf_uz %}
+          <a href="{% url 'document-download' document.pk 'pdf' 'uz' %}"
+             class="flex-1 flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 font-medium text-sm px-4 py-2.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            PDF
+          </a>
+          {% else %}
+          <span class="flex-1 flex items-center justify-center gap-2 bg-slate-50 text-slate-300 text-sm px-4 py-2.5 rounded-xl cursor-not-allowed">
+            PDF
+          </span>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Filled data -->
+  {% if document.filled_data %}
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+    <h2 class="text-sm font-semibold text-slate-700 mb-4 uppercase tracking-wide">{% trans "Данные документа" %}</h2>
+    <dl class="divide-y divide-slate-50">
+      {% for key, value in document.filled_data.items %}
+      <div class="py-3 flex flex-col sm:flex-row sm:gap-4">
+        <dt class="text-sm font-medium text-slate-500 sm:w-48 flex-shrink-0">{{ key }}</dt>
+        <dd class="text-sm text-slate-800 mt-0.5 sm:mt-0">{{ value|default:"—" }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+  {% endif %}
+
+  <!-- Actions -->
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="{% url 'document-create-type' document.template.doc_type %}"
+       class="inline-flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium text-sm px-5 py-2.5 rounded-xl transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      {% trans "Создать новый" %}
+    </a>
+    <a href="{% url 'document-list' %}"
+       class="inline-flex items-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-sm px-5 py-2.5 rounded-xl transition-colors">
+      {% trans "Все документы" %}
+    </a>
+  </div>
+
+</div>
+{% endblock %}

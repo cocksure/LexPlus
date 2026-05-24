@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Оплата" %} — {{ plan.name_ru }} — LexPlus{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-10">
+
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <a href="{% url 'plans' %}" class="text-indigo-600 hover:text-indigo-700 text-sm flex items-center gap-1 w-fit">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      {% trans "Назад к тарифам" %}
+    </a>
+  </div>
+
+  <!-- Order summary -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+    <h1 class="text-lg font-bold text-slate-800 mb-4">{% trans "Ваш заказ" %}</h1>
+    <div class="flex items-center justify-between py-3 border-b border-slate-100">
+      <div>
+        <p class="font-semibold text-slate-800">{{ plan.name_ru }}</p>
+        <p class="text-sm text-slate-500">{{ plan.name_uz }} · 30 {% trans "дней" %}</p>
+      </div>
+      <div class="text-right">
+        <p class="text-xl font-extrabold text-indigo-600">{{ plan.price_display }}</p>
+        <p class="text-xs text-slate-400">UZS / {% trans "мес" %}</p>
+      </div>
+    </div>
+
+    <!-- Features included -->
+    <ul class="mt-4 space-y-2">
+      <li class="flex items-center gap-2 text-sm text-slate-600">
+        <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <strong>{{ plan.questions_per_month }}</strong>&nbsp;{% trans "вопросов в месяц" %}
+      </li>
+      {% if plan.has_documents %}
+      <li class="flex items-center gap-2 text-sm text-slate-600">
+        <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        {% trans "Генерация юридических документов" %}
+      </li>
+      {% endif %}
+      {% if plan.has_voice %}
+      <li class="flex items-center gap-2 text-sm text-slate-600">
+        <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        {% trans "Голосовой ввод" %}
+      </li>
+      {% endif %}
+      {% if plan.has_priority_support %}
+      <li class="flex items-center gap-2 text-sm text-slate-600">
+        <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        {% trans "Приоритетная поддержка" %}
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <!-- Payment methods -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-5">
+    <h2 class="text-sm font-semibold text-slate-700 mb-4 uppercase tracking-wide">{% trans "Способ оплаты" %}</h2>
+
+    <div class="space-y-3">
+
+      <!-- Payme -->
+      <button id="btn-payme" onclick="payWithPayme()"
+              class="w-full flex items-center justify-between gap-4 p-4 rounded-xl border-2 border-transparent hover:border-indigo-300 bg-slate-50 hover:bg-indigo-50 transition-all group">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#00CCCC] rounded-xl flex items-center justify-center flex-shrink-0 text-white font-extrabold text-sm">
+            P
+          </div>
+          <div class="text-left">
+            <p class="font-semibold text-slate-800 text-sm">Payme</p>
+            <p class="text-xs text-slate-400">{% trans "Оплата картой Uzcard / Humo через Payme" %}</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-500 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <!-- Click -->
+      <button id="btn-click" onclick="payWithClick()"
+              class="w-full flex items-center justify-between gap-4 p-4 rounded-xl border-2 border-transparent hover:border-indigo-300 bg-slate-50 hover:bg-indigo-50 transition-all group">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#00AAFF] rounded-xl flex items-center justify-center flex-shrink-0 text-white font-extrabold text-sm">
+            C
+          </div>
+          <div class="text-left">
+            <p class="font-semibold text-slate-800 text-sm">Click.uz</p>
+            <p class="text-xs text-slate-400">{% trans "Оплата через Click.uz" %}</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-indigo-500 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Payment ID / reference -->
+  <p class="text-xs text-slate-400 text-center">
+    {% trans "ID платежа" %}: <span class="font-mono">{{ payment.id }}</span>
+  </p>
+
+  <!-- Security note -->
+  <div class="mt-4 flex items-center justify-center gap-2 text-xs text-slate-400">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+    </svg>
+    {% trans "Платёж защищён. Данные карты не хранятся на нашем сервере." %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Данные для построения ссылок оплаты
+  const PAYME_MERCHANT_ID = "{{ payme_merchant_id }}";
+  const CLICK_SERVICE_ID  = "{{ click_service_id }}";
+  const PAYMENT_ID        = "{{ payment.id }}";
+  const AMOUNT_UZS        = {{ payment.amount }};   // сумма в сумах
+  const AMOUNT_TIYIN      = AMOUNT_UZS * 100;        // 1 сум = 100 тийин
+
+  function payWithPayme() {
+    // Payme принимает параметры в Base64
+    // Формат: m=<merchant_id>;ac.payment_id=<payment_id>;a=<amount_tiyin>
+    const raw = `m=${PAYME_MERCHANT_ID};ac.payment_id=${PAYMENT_ID};a=${AMOUNT_TIYIN}`;
+    const encoded = btoa(raw);
+    const url = `https://checkout.paycom.uz/${encoded}`;
+    window.location.href = url;
+  }
+
+  function payWithClick() {
+    const returnUrl = encodeURIComponent(window.location.origin + "/billing/plans/");
+    const url = `https://my.click.uz/services/pay` +
+      `?service_id=${CLICK_SERVICE_ID}` +
+      `&merchant_id=${CLICK_SERVICE_ID}` +
+      `&amount=${AMOUNT_UZS}` +
+      `&transaction_param=${PAYMENT_ID}` +
+      `&return_url=${returnUrl}`;
+    window.location.href = url;
+  }
+</script>
+{% endblock %}

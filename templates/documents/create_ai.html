@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% get_current_language as LANG %}
+
+{% block title %}{% if LANG == 'uz' %}AI Hujjat — LexPlus{% else %}ИИ Документ — LexPlus{% endif %}{% endblock %}
+
+{% block content %}
+<!-- Top bar -->
+<div class="bg-white border-b border-slate-200 px-4 py-2.5 sticky top-0 z-30">
+  <div class="flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <a href="{% url 'document-create' %}"
+         class="text-slate-400 hover:text-slate-600 flex-shrink-0 p-1 rounded-lg hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <div>
+        <h1 class="text-sm font-bold text-slate-900">
+          ✨ {% if LANG == 'uz' %}AI Hujjat{% else %}ИИ Документ{% endif %}
+        </h1>
+        <p class="text-xs text-slate-400">
+          {% if LANG == 'uz' %}Ixtiyoriy hujjat generatsiyasi{% else %}Произвольная генерация документа{% endif %}
+        </p>
+      </div>
+    </div>
+    <!-- Language -->
+    <div class="flex gap-1 bg-slate-100 p-0.5 rounded-lg" id="lang-switcher">
+      <button type="button" id="btn-lang-ru" onclick="setLang('ru')"
+              class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all
+                     {% if LANG != 'uz' %}bg-white text-slate-800 shadow-sm{% else %}text-slate-500{% endif %}">
+        🇷🇺 RU
+      </button>
+      <button type="button" id="btn-lang-uz" onclick="setLang('uz')"
+              class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all
+                     {% if LANG == 'uz' %}bg-white text-slate-800 shadow-sm{% else %}text-slate-500{% endif %}">
+        🇺🇿 UZ
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+  <!-- Hero -->
+  <div class="text-center mb-8">
+    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500
+                flex items-center justify-center shadow-lg">
+      <span class="text-3xl">✨</span>
+    </div>
+    <h2 class="text-xl font-bold text-slate-900 mb-2" id="hero-title">
+      {% if LANG == 'uz' %}Qanday hujjat kerak?{% else %}Какой документ вам нужен?{% endif %}
+    </h2>
+    <p class="text-slate-500 text-sm" id="hero-sub">
+      {% if LANG == 'uz' %}
+        Hujjatni o'zbek yoki rus tilida tasvirlab bering — AI professional hujjat yaratadi
+      {% else %}
+        Опишите нужный документ — ИИ создаст профессиональный юридический документ
+      {% endif %}
+    </p>
+  </div>
+
+  <!-- Form -->
+  <form method="post" id="aiForm" onsubmit="return handleSubmit()">
+    {% csrf_token %}
+    <input type="hidden" name="language" id="hidden_lang" value="{{ LANG|default:'ru' }}">
+
+    <!-- Main textarea -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-4">
+      <textarea name="description" id="description-input"
+                rows="8"
+                placeholder="{% if LANG == 'uz' %}Masalan: 2 xonali kvartira ijarasi shartnomasi, Toshkent shahri, 1 yillik, ijara haqi oyiga 3 million so'm...{% else %}Например: договор аренды двухкомнатной квартиры, г. Ташкент, на 1 год, арендная плата 3 млн сум в месяц...{% endif %}"
+                id="ai-textarea"
+                class="w-full px-5 py-4 text-sm text-slate-800 resize-none focus:outline-none
+                       placeholder:text-slate-300 leading-relaxed">{% if request.POST.description %}{{ request.POST.description }}{% endif %}</textarea>
+
+      <!-- Char counter -->
+      <div class="px-5 py-2.5 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs text-slate-400" id="char-count">0 / 2000</span>
+        <span class="text-xs text-slate-400" id="quality-hint"></span>
+      </div>
+    </div>
+
+    <!-- Example chips -->
+    <div class="mb-5">
+      <p class="text-xs font-semibold text-slate-400 mb-2" id="examples-label">
+        {% if LANG == 'uz' %}Misollar (bosing):{% else %}Примеры (нажмите):{% endif %}
+      </p>
+      <div class="flex flex-wrap gap-2" id="examples-list">
+        <!-- filled by JS based on language -->
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" id="submit-btn"
+            class="w-full py-3.5 rounded-xl font-bold text-white text-sm
+                   bg-gradient-to-r from-amber-500 to-orange-500
+                   hover:from-amber-600 hover:to-orange-600
+                   active:scale-98 transition-all shadow-md
+                   flex items-center justify-center gap-2">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      <span id="submit-text">
+        {% if LANG == 'uz' %}Hujjat yaratish{% else %}Создать документ{% endif %}
+      </span>
+    </button>
+
+    <!-- Loading state (hidden) -->
+    <div id="loading-state" class="hidden mt-4 p-4 bg-blue-50 rounded-xl border border-blue-200">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin flex-shrink-0"></div>
+        <div>
+          <p class="text-sm font-semibold text-blue-800" id="loading-title">
+            {% if LANG == 'uz' %}AI hujjat yaratyapti...{% else %}ИИ создаёт документ...{% endif %}
+          </p>
+          <p class="text-xs text-blue-500" id="loading-sub">
+            {% if LANG == 'uz' %}30-60 soniya kutib turing{% else %}Подождите 30-60 секунд{% endif %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <!-- Tips -->
+  <div class="mt-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
+    <p class="text-xs font-bold text-slate-600 mb-2" id="tips-title">
+      💡 {% if LANG == 'uz' %}Yaxshi natija uchun:{% else %}Для лучшего результата:{% endif %}
+    </p>
+    <ul class="space-y-1" id="tips-list">
+      {% if LANG == 'uz' %}
+      <li class="text-xs text-slate-500">• Tomonlarning ism-sharifini ko'rsating</li>
+      <li class="text-xs text-slate-500">• Sanalar va summalarni yozing</li>
+      <li class="text-xs text-slate-500">• Manzillarni ko'rsating</li>
+      <li class="text-xs text-slate-500">• Shartlarni batafsil tasvirlab bering</li>
+      {% else %}
+      <li class="text-xs text-slate-500">• Укажите ФИО сторон договора</li>
+      <li class="text-xs text-slate-500">• Напишите даты и суммы</li>
+      <li class="text-xs text-slate-500">• Укажите адреса</li>
+      <li class="text-xs text-slate-500">• Подробно опишите условия</li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var activeLang = "{{ LANG|default:'ru' }}";
+
+  var EXAMPLES = {
+    ru: [
+      "Договор аренды квартиры, Ташкент, 12 месяцев, 2 000 000 сум/мес",
+      "Расписка о получении 5 000 000 сум в долг до 1 января 2026 года",
+      "Доверенность на управление автомобилем Nexia-3 сроком 1 год",
+      "Исковое заявление о взыскании зарплаты за 3 месяца",
+      "Трудовой договор с менеджером по продажам на 1 год",
+    ],
+    uz: [
+      "Kvartira ijara shartnomasi, Toshkent, 12 oy, oyiga 2 000 000 so'm",
+      "5 000 000 so'm qarz olganlik haqida tilxat, 2026 yil 1 yanvargacha",
+      "Nexia-3 avtomobilini boshqarish uchun 1 yillik ishonchnoma",
+      "3 oylik ish haqi undirish to'g'risida da'vo arizasi",
+      "1 yillik savdo menejjeri bilan mehnat shartnomasi",
+    ],
+  };
+
+  var I18N = {
+    examples_label: {ru: 'Примеры (нажмите):', uz: 'Misollar (bosing):'},
+    submit:  {ru: 'Создать документ', uz: 'Hujjat yaratish'},
+    hero_title: {ru: 'Какой документ вам нужен?', uz: 'Qanday hujjat kerak?'},
+    hero_sub: {
+      ru: 'Опишите нужный документ — ИИ создаст профессиональный юридический документ',
+      uz: "Hujjatni tasvirlab bering — AI professional hujjat yaratadi",
+    },
+    loading_title: {ru: 'ИИ создаёт документ...', uz: 'AI hujjat yaratyapti...'},
+    loading_sub:   {ru: 'Подождите 30-60 секунд', uz: '30-60 soniya kutib turing'},
+    tips_title: {ru: '💡 Для лучшего результата:', uz: '💡 Yaxshi natija uchun:'},
+    tips_ru: [
+      '• Укажите ФИО сторон договора',
+      '• Напишите даты и суммы',
+      '• Укажите адреса',
+      '• Подробно опишите условия',
+    ],
+    tips_uz: [
+      "• Tomonlarning ism-sharifini ko'rsating",
+      '• Sanalar va summalarni yozing',
+      '• Manzillarni ko\'rsating',
+      '• Shartlarni batafsil tasvirlab bering',
+    ],
+    quality: {
+      short: {ru: 'Опишите подробнее для лучшего результата', uz: "Yaxshiroq natija uchun batafsil yozing"},
+      good:  {ru: '✓ Хорошее описание', uz: '✓ Yaxshi tavsif'},
+      great: {ru: '✅ Отличное описание!', uz: '✅ Ajoyib tavsif!'},
+    },
+    placeholder_ru: "Например: договор аренды двухкомнатной квартиры, г. Ташкент, на 1 год, арендная плата 3 млн сум в месяц...",
+    placeholder_uz: "Masalan: 2 xonali kvartira ijarasi shartnomasi, Toshkent shahri, 1 yillik, ijara haqi oyiga 3 million so'm...",
+  };
+
+  function renderExamples(lang) {
+    var list = document.getElementById('examples-list');
+    if (!list) return;
+    list.innerHTML = '';
+    (EXAMPLES[lang] || EXAMPLES.ru).forEach(function(ex){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'text-xs px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50 transition-all';
+      btn.textContent = ex;
+      btn.onclick = function(){
+        var ta = document.getElementById('ai-textarea');
+        ta.value = ex;
+        ta.dispatchEvent(new Event('input'));
+        ta.focus();
+      };
+      list.appendChild(btn);
+    });
+  }
+
+  function updateUI(lang) {
+    var el = function(id){ return document.getElementById(id); };
+    if (el('hero-title'))     el('hero-title').textContent = I18N.hero_title[lang];
+    if (el('hero-sub'))       el('hero-sub').textContent   = I18N.hero_sub[lang];
+    if (el('examples-label')) el('examples-label').textContent = I18N.examples_label[lang];
+    if (el('submit-text'))    el('submit-text').textContent    = I18N.submit[lang];
+    if (el('loading-title'))  el('loading-title').textContent  = I18N.loading_title[lang];
+    if (el('loading-sub'))    el('loading-sub').textContent    = I18N.loading_sub[lang];
+    if (el('tips-title'))     el('tips-title').textContent     = I18N.tips_title[lang];
+    /* Tips list */
+    var tips = el('tips-list');
+    if (tips) {
+      var items = lang === 'uz' ? I18N.tips_uz : I18N.tips_ru;
+      tips.innerHTML = items.map(function(t){ return '<li class="text-xs text-slate-500">' + t + '</li>'; }).join('');
+    }
+    /* Placeholder */
+    var ta = el('ai-textarea');
+    if (ta) ta.placeholder = lang === 'uz' ? I18N.placeholder_uz : I18N.placeholder_ru;
+    /* Lang buttons */
+    var ON  = 'lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-white text-slate-800 shadow-sm';
+    var OFF = 'lang-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-500';
+    if (el('btn-lang-ru')) el('btn-lang-ru').className = (lang === 'ru') ? ON : OFF;
+    if (el('btn-lang-uz')) el('btn-lang-uz').className = (lang === 'uz') ? ON : OFF;
+
+    renderExamples(lang);
+  }
+
+  window.setLang = function(lang) {
+    activeLang = lang;
+    document.getElementById('hidden_lang').value = lang;
+    updateUI(lang);
+  };
+
+  /* Char counter + quality hint */
+  var ta = document.getElementById('ai-textarea');
+  if (ta) {
+    ta.addEventListener('input', function(){
+      var len = this.value.length;
+      var cc = document.getElementById('char-count');
+      var qh = document.getElementById('quality-hint');
+      if (cc) cc.textContent = len + ' / 2000';
+      if (this.value.length > 2000) this.value = this.value.slice(0, 2000);
+      if (qh) {
+        if (len < 30)       qh.textContent = I18N.quality.short[activeLang];
+        else if (len < 100) qh.textContent = I18N.quality.good[activeLang];
+        else                qh.textContent = I18N.quality.great[activeLang];
+        qh.style.color = len < 30 ? '#f59e0b' : len < 100 ? '#10b981' : '#059669';
+      }
+    });
+    /* initial count */
+    ta.dispatchEvent(new Event('input'));
+  }
+
+  /* Submit handler */
+  window.handleSubmit = function(){
+    var ta = document.getElementById('ai-textarea');
+    if (!ta || !ta.value.trim()) return false;
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('submit-btn').classList.add('opacity-60');
+    document.getElementById('loading-state').classList.remove('hidden');
+    return true;
+  };
+
+  /* Init */
+  renderExamples(activeLang);
+})();
+</script>
+{% endblock %}
